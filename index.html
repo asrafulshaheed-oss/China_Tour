@@ -64,11 +64,7 @@ body:hover .cursor-glow{opacity:1}
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform:scaleX(0);transform-origin:left center;will-change:transform;
   background:linear-gradient(90deg,var(--gold),var(--jade));box-shadow:0 0 12px rgba(216,178,106,.5)}
 #waterBg{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none}
-#rippleLayer{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden}
-.ripple-ring{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid rgba(255,255,255,.8);box-shadow:0 0 22px rgba(125,211,252,.6),inset 0 0 14px rgba(125,211,252,.45);opacity:.95;pointer-events:none;animation:rippleExpand .95s cubic-bezier(.17,.67,.35,1) forwards}
-.ripple-ring::after{content:'';position:absolute;inset:4px;border-radius:50%;border:1.5px solid rgba(232,197,132,.85)}
-@keyframes rippleExpand{0%{opacity:.95;transform:scale(.35)}55%{opacity:.5}100%{opacity:0;transform:scale(11)}}
-@media(prefers-reduced-motion:reduce){.ripple-ring{display:none}}
+#rippleLayer{display:none}
 
 /* ---------- nav ---------- */
 nav{
@@ -138,12 +134,12 @@ nav.scrolled{padding:12px 5vw;background:linear-gradient(180deg,rgba(20,34,52,.6
 .hero-triptych{position:absolute;inset:0;display:flex;background:#7fb6cf}
 .ht-panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;text-decoration:none;transition:flex .9s cubic-bezier(.2,.8,.25,1)}
 .ht-panel+.ht-panel{margin-left:-2.6vw}
-.ht-panel img{width:100%;height:100%;object-fit:cover;filter:saturate(1.34) brightness(1.04) contrast(1.09);transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.25,1),filter .6s}
+.ht-panel img{width:100%;height:100%;object-fit:cover;filter:saturate(1.34) brightness(1.04) contrast(1.09) sepia(.12) hue-rotate(-5deg);transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.25,1),filter .6s}
 .ht-nature{clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}
 .ht-tech{clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
 .ht-heritage{clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)}
 .ht-panel:hover,.ht-panel:focus-visible{flex:1.55 1 0}
-.ht-panel:hover img,.ht-panel:focus-visible img{transform:scale(1.12);filter:saturate(1.44) brightness(1.10) contrast(1.12)}
+.ht-panel:hover img,.ht-panel:focus-visible img{transform:scale(1.12);filter:saturate(1.44) brightness(1.10) contrast(1.12) sepia(.10) hue-rotate(-5deg)}
 .ht-label{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-shadow:0 2px 18px rgba(10,24,40,.92),0 1px 4px rgba(10,24,40,.6);font-size:.66rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;opacity:.95;pointer-events:none}
 .ht-label b{font-family:var(--font-cn);font-size:1.5rem;letter-spacing:.35em;text-indent:.35em;font-weight:600}
 @media(max-width:760px){.ht-label{display:none}.ht-panel:hover{flex:1.3 1 0}}
@@ -263,11 +259,11 @@ section{position:relative;padding:110px 5vw;scroll-margin-top:80px}
 }
 .card:hover::before{transform:translateX(110%)}
 .card-media{position:absolute;inset:0;z-index:-1}
-.card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.25,1),filter .6s;filter:brightness(1.03) saturate(1.24) contrast(1.07)}
-.card:hover .card-media img{transform:scale(1.09);filter:brightness(1.08) saturate(1.34) contrast(1.09);will-change:transform}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.25,1),filter .6s;filter:brightness(1.04) saturate(1.26) contrast(1.07) sepia(.16) hue-rotate(-6deg)}
+.card:hover .card-media img{transform:scale(1.09);filter:brightness(1.09) saturate(1.38) contrast(1.09) sepia(.14) hue-rotate(-6deg);will-change:transform}
 .card-media::after{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(24,38,56,.2) 0%,rgba(24,38,56,.15) 40%,rgba(24,38,56,.88) 100%);
+  background:linear-gradient(180deg,rgba(18,42,64,.10) 0%,rgba(18,42,64,.06) 42%,rgba(18,42,64,.70) 100%);
 }
 .card-body{
   margin-top:auto;padding:28px;
@@ -373,7 +369,7 @@ section{position:relative;padding:110px 5vw;scroll-margin-top:80px}
 .lb.chrome-hidden .lb-stage{cursor:none}
 .lb-media{position:absolute;inset:0;will-change:transform}
 .lb-media.snapping{transition:transform .55s cubic-bezier(.2,.8,.25,1)}
-.lb-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s cubic-bezier(.22,.61,.21,1),transform 1.5s cubic-bezier(.22,.61,.21,1);pointer-events:none;filter:saturate(1.08) brightness(1);-webkit-user-drag:none}
+.lb-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s cubic-bezier(.22,.61,.21,1),transform 1.5s cubic-bezier(.22,.61,.21,1);pointer-events:none;filter:saturate(1.18) brightness(1.02) contrast(1.05) sepia(.14) hue-rotate(-6deg);-webkit-user-drag:none}
 .lb-media img.active{opacity:1;animation:kenburns 9s cubic-bezier(.25,.46,.45,.94) both;will-change:transform,opacity}
 @keyframes kenburns{0%{opacity:0;transform:scale(1.08)}16%{opacity:1;transform:scale(1.095)}100%{opacity:1;transform:scale(1.14) translate(-0.6%,.4%)}}
 .lb-shade-bottom{position:absolute;left:0;right:0;bottom:0;height:64%;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(12,22,36,.85) 0%,rgba(12,22,36,.60) 30%,rgba(12,22,36,.22) 56%,transparent 80%)}
@@ -1426,36 +1422,50 @@ function sizeWater(){
   "float caustic(vec2 uv,float t){vec2 p=mod(uv*6.28318530718,6.28318530718)-250.0;vec2 i=vec2(p);float c=1.0;float inten=0.005;",
   "for(int n=0;n<4;n++){float tt=t*(1.0-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1.0/length(vec2(p.x/(sin(i.x+tt)/inten),p.y/(cos(i.y+tt)/inten)));}",
   "c/=4.0;c=1.17-pow(c,1.4);return pow(abs(c),8.0);}",
+  "float hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
+  "float glitterLayer(vec2 uv,float t){vec2 gv=uv*vec2(72.0,112.0)+vec2(t*0.30,-t*0.20);vec2 id=floor(gv);vec2 f=fract(gv);float rn=hash21(id);vec2 c=vec2(hash21(id+7.13),hash21(id+3.71));vec2 d=f-c;float tw=pow(0.5+0.5*sin(t*(2.0+rn*3.0)+rn*40.0),3.0);float core=exp(-dot(d,d)*55.0)*tw;float streak=exp(-abs(d.y)*44.0-abs(d.x)*5.0)*tw*0.5+exp(-abs(d.x)*44.0-abs(d.y)*5.0)*tw*0.25;return (core+streak)*step(0.86,rn);}",
   "void main(){",
   "vec2 uv=gl_FragCoord.xy/uRes;float asp=uRes.x/uRes.y;",
   "vec2 p=vec2(uv.x*asp,uv.y);",
-  "float rip=0.0;float ring=0.0;",
+  "float rip=0.0;float ring=0.0;vec2 ripVec=vec2(0.0);",
   "for(int i=0;i<"+RIPPLE_N+";i++){vec4 r=uRip[i];float age=uTime-r.z;",
-  "if(age>0.0&&age<3.0){vec2 dv=vec2(p.x-r.x*asp,p.y-r.y);float dist=length(dv);",
-  "rip+=sin(dist*44.0-age*9.0)*exp(-age*1.5)*exp(-dist*3.0)*r.w;",
-  "float gd=(dist-age*0.30)*22.0;ring+=exp(-gd*gd)*exp(-age*1.7)*r.w;}}",
-  "vec2 cuv=uv+vec2(rip*0.012,rip*0.008);",
+  "if(age>0.0&&age<3.0){vec2 dv=vec2(p.x-r.x*asp,p.y-r.y);float dist=length(dv);float ang=atan(dv.y,dv.x);",
+  "float wob=(sin(ang*3.0+age*2.2)*0.018+sin(ang*5.0-age*3.1)*0.010+sin(ang*8.0+dist*14.0-age*4.0)*0.006)*(0.4+age*0.5);float wd=dist+wob;",
+  "float frnt=0.30*sqrt(age+0.02);float behind=exp(-max(frnt-wd,0.0)*4.5)*(1.0-smoothstep(frnt+0.05,frnt+0.16,wd));",
+  "float wv=sin(wd*52.0-age*11.0)*behind*exp(-age*1.35)*exp(-wd*2.2)*r.w;",
+  "rip+=wv+sin(wd*18.0-age*5.0+ang*1.5)*exp(-age*1.1)*exp(-wd*1.6)*r.w*0.35;",
+  "ripVec+=(dv/max(dist,0.001))*wv;",
+  "float fg=(wd-frnt)*5.5;ring+=exp(-fg*fg)*(0.40+0.15*sin(wd*42.0-age*11.0))*exp(-age*1.45)*r.w;",
+  "ring+=exp(-dist*dist*140.0)*exp(-age*4.0)*0.22*r.w;}}",
+  "vec2 cuv=uv+ripVec*0.014+vec2(rip*0.004,rip*0.003)+vec2(0.0,sin(uv.x*22.0+uTime*0.25)*0.0025+sin(uv.y*30.0-uTime*0.30)*0.0018);",
   "float ca1=caustic(cuv*1.15+vec2(uTime*0.004,uTime*0.003),uTime*0.20);",
   "float ca2=caustic(cuv*3.1-vec2(uTime*0.007,uTime*0.004),uTime*0.30);",
   "float iri=0.5+0.5*sin(uTime*0.045+uv.x*2.1+uv.y*1.4);",
-  "vec3 deep=vec3(0.36,0.58,0.73);vec3 jade=vec3(0.52,0.76,0.87);",
-  "vec3 col=mix(deep,jade,uv.y*0.65+0.15*uv.x);",
-  "float moon=pow(max(0.0,1.0-length((uv-vec2(0.84,0.10))*vec2(asp,1.0))),2.4);",
-  "col+=vec3(0.90,0.97,1.0)*moon*0.16+vec3(0.85,0.68,0.38)*moon*0.05;",
+  "vec3 deep=vec3(0.14,0.40,0.52);vec3 jade=vec3(0.42,0.72,0.82);",
+  "vec3 col=mix(deep,jade,uv.y*0.75+0.10*uv.x);",
+  "float wave1=sin(uv.y*34.0+ca1*5.0-uTime*0.35)*0.5+sin(uv.y*17.0-uv.x*6.0+uTime*0.22)*0.5;",
+  "col+=wave1*vec3(0.10,0.14,0.13)*0.35;",
+  "float moon=pow(max(0.0,1.0-length((uv-vec2(0.63,0.85))*vec2(asp*0.55,1.0))),2.4);",
+  "col+=vec3(1.0,0.92,0.70)*moon*0.20+vec3(0.95,0.75,0.40)*moon*0.10;",
   "vec3 causticCol=mix(vec3(0.80,0.95,1.0),vec3(0.62,0.97,0.92),iri);",
   "col+=ca1*causticCol*0.20;",
   "col+=ca2*vec3(0.75,0.90,1.0)*0.13;",
-  "float sparkle=smoothstep(0.72,1.0,ca2)*0.14;",
-  "col+=sparkle*vec3(0.75,0.85,1.0);",
-  "col+=max(rip,0.0)*vec3(0.75,0.92,1.0)*0.4;",
-  "col+=ring*vec3(0.95,1.0,1.0)*0.38;",
+  "float sparkle=smoothstep(0.55,0.95,ca2)*0.22+smoothstep(0.78,1.0,ca1)*0.14;",
+  "float glit=glitterLayer(cuv,uTime);",
+  "float mdist=length((uv-vec2(uMouse.x,1.0-uMouse.y))*vec2(asp,1.0));",
+  "float cursorGlow=exp(-mdist*mdist*14.0);",
+  "col+=sparkle*vec3(1.0,0.86,0.55)*(0.05+cursorGlow*0.85);",
+  "col+=glit*vec3(1.0,0.80,0.38)*(0.05+cursorGlow*2.3);",
+  "col+=rip*vec3(0.55,0.75,0.85)*0.22;",
+  "col+=ring*vec3(0.95,1.0,1.0)*0.09;",
   "float sand=1.0-smoothstep(0.0,0.42,uv.y);",
-  "col+=vec3(0.55,0.46,0.28)*sand*0.20;",
+  "col+=vec3(0.72,0.62,0.40)*sand*0.14;",
   "float rockN=caustic(cuv*0.5+vec2(3.7,1.3),uTime*0.07);",
   "float rock=smoothstep(0.62,0.95,rockN)*(1.0-sand);",
   "col*=1.0-rock*0.07;",
   "float md=length((uv-vec2(uMouse.x,1.0-uMouse.y))*vec2(asp,1.0));",
-  "col+=vec3(0.80,0.92,1.0)*exp(-md*md*6.0)*0.10;",
+  "float mboost=exp(-md*md*14.0);",
+  "col+=vec3(1.0,0.88,0.60)*mboost*0.06;",
   "float vig=1.0-0.12*pow(length(uv-vec2(0.5,0.45)),1.5);",
   "gl_FragColor=vec4(col*vig,1.0);}"
   ].join("\n");
@@ -1475,22 +1485,10 @@ function sizeWater(){
   startWater();
 })();
 
-/* ================= CLICK RIPPLES (pooled DOM rings, O(1) reuse) ================= */
-const rippleLayer=document.getElementById("rippleLayer");
-const ripplePool=[];
-const RIPPLE_POOL_MAX=28;
-function spawnRipple(x,y){
-  if(reducedMotion||!rippleLayer)return;
-  let el=ripplePool.pop();
-  if(!el){
-    if(rippleLayer.childElementCount>=RIPPLE_POOL_MAX)return;
-    el=document.createElement("span"); el.className="ripple-ring";
-  }
-  el.style.left=x+"px"; el.style.top=y+"px";
-  el.style.animation="none"; void el.offsetWidth; el.style.animation="";
-  rippleLayer.appendChild(el);
-  setTimeout(()=>{el.remove(); if(ripplePool.length<RIPPLE_POOL_MAX)ripplePool.push(el);},980);
-}
+/* Touch feedback lives entirely in the WebGL water shader: irregular expanding
+   wavefronts with directional refraction. DOM rings were removed — perfect glowing
+   donuts read as cheap/legacy UI, especially on touch screens. */
+function spawnRipple(){ /* no-op kept for call-site compatibility; waterSplash() does the work */ }
 let lastWaterMove={x:-999,y:-999,t:0};
 const waterMouse={x:0.82,y:0.22,tx:0.82,ty:0.22};
 addEventListener("pointermove",e=>{waterMouse.tx=e.clientX/Math.max(1,innerWidth); waterMouse.ty=e.clientY/Math.max(1,innerHeight);},{passive:true});
