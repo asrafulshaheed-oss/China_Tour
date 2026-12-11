@@ -253,7 +253,7 @@ section{position:relative;padding:110px 5vw;scroll-margin-top:80px}
   transition:transform .5s cubic-bezier(.2,.8,.25,1),box-shadow .5s,border-color .5s;
   min-height:430px;display:flex;flex-direction:column;
   isolation:isolate;cursor:pointer;
-  transform-style:preserve-3d;animation:leafFloat 4s ease-in-out infinite alternate;
+  transform-style:preserve-3d;animation:leafFloat 3.4s ease-in-out infinite alternate;
 }
 .card:hover{border-color:rgba(216,178,106,.55);box-shadow:0 44px 100px rgba(0,0,0,.7)}
 .card::before{
@@ -313,13 +313,23 @@ section{position:relative;padding:110px 5vw;scroll-margin-top:80px}
 .card:hover .card-gallery-pill .dot{background:var(--vermilion);box-shadow:0 0 10px var(--vermilion)}
 .card:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .card.tilting{transition:none!important}
-@keyframes leafFloat{from{translate:0 3px;rotate:.28deg}to{translate:0 -3px;rotate:-.28deg}}
+@keyframes leafFloat{from{translate:0 4px;rotate:.38deg}to{translate:0 -4px;rotate:-.38deg}}
 .grid .card:nth-child(2){animation-delay:-1.3s}
 .grid .card:nth-child(3){animation-delay:-2.6s}
 .grid .card:nth-child(4){animation-delay:-3.9s}
 .grid .card:nth-child(5){animation-delay:-.8s}
 .grid .card:nth-child(6){animation-delay:-5.1s}
 @media(prefers-reduced-motion:reduce){.card{animation:none}}
+/* Global gentle float: standalone UI text + buttons share the posts' exact 3.4s leaf rhythm.
+   Independent translate/rotate properties compose with hover transforms; card-internal
+   text/buttons already float together with their post, so they are not double-animated. */
+.brand,.nav-links a,.menu-btn,.eyebrow,h1,.hero-cn,.hero-sub,.btn,.scroll-hint,.section-head,.strip .cell,.quote-band blockquote,.quote-band cite,.foot-seal,.foot-links,footer h3,footer p,.to-top,.lb-top,.lb-arrow,.lb-caption,.lb-thumbs,.lb-swipe-hint{
+  animation:leafFloat 3.4s ease-in-out infinite alternate;
+}
+.lb .lb-caption{animation:captionIn .8s .15s cubic-bezier(.2,.8,.25,1) both,leafFloat 3.4s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){
+  .brand,.nav-links a,.menu-btn,.eyebrow,h1,.hero-cn,.hero-sub,.btn,.scroll-hint,.section-head,.strip .cell,.quote-band blockquote,.quote-band cite,.foot-seal,.foot-links,footer h3,footer p,.to-top,.lb-top,.lb-arrow,.lb-caption,.lb-thumbs,.lb-swipe-hint,.lb .lb-caption{animation:none}
+}
 
 .card.feature{grid-column:span 2;min-height:520px}
 @media(max-width:900px){.card.feature{grid-column:span 1}}
