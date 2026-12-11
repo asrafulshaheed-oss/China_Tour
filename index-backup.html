@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wander China — Journeys Through Mountains &amp; Megacities</title>
+<meta name="description" content="Discover China's natural wonders, tech-savvy cities and ancient traditional towns. A premium travel guide to the Middle Kingdom.">
+<meta property="og:title" content="Wander China — Journeys Through Mountains &amp; Megacities">
+<meta property="og:description" content="Natural wonders, tech cities and ancient towns of China — an interactive premium travel guide.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/7/77/1_tianzishan_wulingyuan_zhangjiajie_2012.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c73e2d'/%3E%3Ctext x='32' y='42' font-size='34' text-anchor='middle' fill='%23fff' font-family='serif'%3E%E5%8D%8E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --ink:#a9cede;
+  --ink-2:#bcd9e9;
+  --paper:#f6f3ee;
+  --muted:#3d5a74;
+  --gold:#d8b26a;
+  --gold-soft:#e9d3a3;
+  --jade:#3fa08c;
+  --vermilion:#c73e2d;
+  --glass:rgba(255,255,255,.07);
+  --glass-strong:rgba(255,255,255,.12);
+  --stroke:rgba(255,255,255,.14);
+  --shadow:0 30px 80px rgba(0,0,0,.55);
+  --radius:22px;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Jost',system-ui,sans-serif;
+  --font-cn:'Noto Serif SC',serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--ink);
+  color:#17334a;
+  overflow-x:hidden;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body.lb-open{overflow:hidden}
+::selection{background:var(--gold);color:#17334a}
+
+/* ---------- decorative background ---------- */
+.bg-aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-aura::before,.bg-aura::after{
+  content:'';position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;;
+}
+.bg-aura::before{width:46vw;height:46vw;top:-12%;left:-8%;background:radial-gradient(circle,rgba(63,160,140,.5),transparent 65%)}
+.bg-aura::after{width:42vw;height:42vw;bottom:-14%;right:-8%;background:radial-gradient(circle,rgba(216,178,106,.42),transparent 65%);animation-delay:-13s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,4vh) scale(1.15)}}
+
+
+.cursor-glow{
+  position:fixed;top:0;left:0;z-index:2;width:440px;height:440px;border-radius:50%;pointer-events:none;will-change:transform;
+  background:radial-gradient(circle,rgba(216,178,106,.07),rgba(63,160,140,.03) 45%,transparent 65%);
+  mix-blend-mode:screen;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s;
+}
+body:hover .cursor-glow{opacity:1}
+
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform:scaleX(0);transform-origin:left center;will-change:transform;
+  background:linear-gradient(90deg,var(--gold),var(--jade));box-shadow:0 0 12px rgba(216,178,106,.5)}
+#waterBg{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none}
+#rippleLayer{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden}
+.ripple-ring{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid rgba(255,255,255,.8);box-shadow:0 0 22px rgba(125,211,252,.6),inset 0 0 14px rgba(125,211,252,.45);opacity:.95;pointer-events:none;animation:rippleExpand .95s cubic-bezier(.17,.67,.35,1) forwards}
+.ripple-ring::after{content:'';position:absolute;inset:4px;border-radius:50%;border:1.5px solid rgba(232,197,132,.85)}
+@keyframes rippleExpand{0%{opacity:.95;transform:scale(.35)}55%{opacity:.5}100%{opacity:0;transform:scale(11)}}
+@media(prefers-reduced-motion:reduce){.ripple-ring{display:none}}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 5vw;
+  background:transparent;
+  border-bottom:0;
+  box-shadow:none;
+  transition:padding .4s ease,background .4s ease;
+}
+nav.scrolled{padding:12px 5vw;background:linear-gradient(180deg,rgba(20,34,52,.60),rgba(20,34,52,0));border-bottom:0;box-shadow:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#17334a;padding:7px 18px 7px 8px;border-radius:100px;background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.18));border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 30px rgba(10,24,40,.22);transition:transform .35s cubic-bezier(.2,.8,.25,1)}
+.brand:hover{transform:translateY(-1px)}
+.brand .seal{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  font-family:var(--font-cn);font-weight:700;font-size:20px;
+  background:linear-gradient(135deg,var(--vermilion),#8c2a1e);
+  color:#fff;box-shadow:0 8px 24px rgba(199,62,45,.35);
+}
+.brand .txt{font-family:var(--font-display);font-size:1.35rem;font-weight:600;letter-spacing:.06em}
+.brand .txt small{display:block;font-family:var(--font-body);font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:#8a6a2f;font-weight:500}
+.nav-links{display:flex;gap:10px;align-items:center}
+.nav-links a{
+  text-decoration:none;color:#17334a;font-size:.76rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  padding:11px 20px;border-radius:100px;position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,.16));
+  border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 28px rgba(0,0,0,.3);
+  transition:transform .35s cubic-bezier(.2,.8,.25,1),background .35s,color .35s,border-color .35s,box-shadow .35s;
+}
+.nav-links a:hover{
+  color:#17334a;transform:translateY(-2px);border-color:rgba(160,116,47,.65);
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(216,178,106,.14));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 38px rgba(0,0,0,.38),0 0 22px rgba(216,178,106,.22);
+}
+.nav-links a:active{transform:translateY(0) scale(.96)}
+.nav-cta{
+  border:1px solid rgba(216,178,106,.75)!important;color:#ffe9bb!important;
+  background:linear-gradient(135deg,rgba(216,178,106,.34),rgba(216,178,106,.1))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 14px 34px rgba(216,178,106,.28)!important;
+}
+.nav-cta:hover{background:linear-gradient(135deg,var(--gold),#c9a054)!important;color:#171309!important;border-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 44px rgba(216,178,106,.42)}
+.menu-btn{display:none;background:none;border:none;color:var(--paper);font-size:1.5rem;cursor:pointer;z-index:60}
+
+@media(max-width:760px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  nav{padding:14px 5vw}
+  nav.menu-open .nav-links{
+    display:flex;flex-direction:column;align-items:stretch;
+    position:absolute;top:70px;right:5vw;
+    background:linear-gradient(160deg,rgba(20,30,42,.78),rgba(24,38,56,.66));backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);
+    padding:16px;border-radius:16px;border:1px solid var(--stroke);
+    box-shadow:var(--shadow);
+  }
+  nav.menu-open .nav-links a{color:var(--paper)}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:140px 5vw 120px;overflow:hidden;isolation:isolate;
+}
+.hero-media{position:absolute;inset:-6%;z-index:-2;overflow:hidden;will-change:transform}
+.hero-triptych{position:absolute;inset:0;display:flex;background:#7fb6cf}
+.ht-panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;text-decoration:none;transition:flex .9s cubic-bezier(.2,.8,.25,1)}
+.ht-panel+.ht-panel{margin-left:-2.6vw}
+.ht-panel img{width:100%;height:100%;object-fit:cover;filter:saturate(1.34) brightness(1.04) contrast(1.09);transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.25,1),filter .6s}
+.ht-nature{clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}
+.ht-tech{clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.ht-heritage{clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)}
+.ht-panel:hover,.ht-panel:focus-visible{flex:1.55 1 0}
+.ht-panel:hover img,.ht-panel:focus-visible img{transform:scale(1.12);filter:saturate(1.44) brightness(1.10) contrast(1.12)}
+.ht-label{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-shadow:0 2px 18px rgba(10,24,40,.92),0 1px 4px rgba(10,24,40,.6);font-size:.66rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;opacity:.95;pointer-events:none}
+.ht-label b{font-family:var(--font-cn);font-size:1.5rem;letter-spacing:.35em;text-indent:.35em;font-weight:600}
+@media(max-width:760px){.ht-label{display:none}.ht-panel:hover{flex:1.3 1 0}}
+@media(max-height:500px){.ht-label{display:none}}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(18,34,52,.52) 0%,rgba(24,38,56,.16) 58%,rgba(140,185,210,.30) 100%),
+             radial-gradient(120% 90% at 50% 10%,transparent 30%,rgba(24,38,56,.26) 100%);
+}
+.hero-inner{position:relative;max-width:900px;color:#fff;animation:rise 1.2s .2s cubic-bezier(.2,.8,.25,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:9px 20px;border:1px solid var(--stroke);border-radius:100px;
+  background:var(--glass);backdrop-filter:blur(12px);
+  font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);
+  margin-bottom:34px;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--vermilion);box-shadow:0 0 12px var(--vermilion);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+h1{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(2.8rem,7vw,5.6rem);
+  line-height:1.08;letter-spacing:.01em;
+  text-shadow:0 2px 30px rgba(8,18,32,.55),0 18px 60px rgba(0,0,0,.5);
+}
+h1 em{font-style:italic;color:var(--gold-soft);font-weight:500}
+.hero-cn{
+  font-family:var(--font-cn);font-size:clamp(1rem,2.4vw,1.5rem);letter-spacing:.5em;
+  color:#fff;text-shadow:0 2px 16px rgba(8,18,32,.7);margin:26px 0 8px;text-indent:.5em;
+}
+.hero-sub{max-width:560px;margin:18px auto 44px;color:#fff;text-shadow:0 1px 14px rgba(8,18,32,.65);font-weight:300;font-size:1.05rem}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-body);
+  padding:16px 34px;border-radius:100px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+  transition:.4s cubic-bezier(.2,.8,.25,1);border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),#b98d45);color:#171309;
+  box-shadow:0 18px 44px rgba(216,178,106,.32);
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 26px 60px rgba(216,178,106,.45)}
+.btn-ghost{
+  border-color:var(--stroke);background:var(--glass);color:var(--paper);backdrop-filter:blur(12px);
+}
+.btn-ghost:hover{background:var(--glass-strong);transform:translateY(-3px)}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s cubic-bezier(.2,.8,.25,1);pointer-events:none}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.96)}
+.scroll-hint{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:#fff;text-shadow:0 1px 10px rgba(8,18,32,.7);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
+}
+.scroll-hint .line{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- marquee ---------- */
+.marquee{
+  overflow:hidden;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);
+  background:linear-gradient(90deg,rgba(216,178,106,.1),rgba(63,160,140,.1));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:14px 0;white-space:nowrap;
+}
+.marquee .track{display:inline-flex;gap:48px;animation:slide 55s linear infinite;font-family:var(--font-cn);font-size:.95rem;letter-spacing:.2em;color:#8a6a2f}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative;padding:110px 5vw;scroll-margin-top:80px}
+.section-head{max-width:760px;margin-bottom:64px}
+.section-head .tag{
+  display:inline-flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;
+  color:#8a6a2f;margin-bottom:20px;padding:9px 18px;border-radius:100px;
+  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14));
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 30px rgba(0,0,0,.25);
+}
+.section-head .tag::before{content:'';width:34px;height:1px;background:var(--gold)}
+.section-head h2{
+  font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.4vw,3.4rem);
+  line-height:1.12;letter-spacing:.01em;
+}
+.section-head h2 span{color:#9a742f;font-style:italic;font-weight:500}
+.section-head p{color:var(--muted);margin-top:16px;font-weight:300;max-width:620px}
+.section-head{position:relative;isolation:isolate}
+#nature .section-head::after,#tech .section-head::after,#heritage .section-head::after,#plan .section-head::after{
+  position:absolute;right:-6px;top:-52px;z-index:-1;pointer-events:none;user-select:none;
+  font-family:var(--font-cn);font-weight:700;font-size:clamp(120px,17vw,210px);line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px rgba(23,51,74,.16);
+}
+#nature .section-head::after{content:'山'}
+#tech .section-head::after{content:'都'}
+#heritage .section-head::after{content:'古'}
+#plan .section-head::after{content:'途'}
+
+/* ---------- cards grid ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));
+  gap:26px;
+}
+.card{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  background:var(--ink-2);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.04),var(--shadow);
+  transition:transform .5s cubic-bezier(.2,.8,.25,1),box-shadow .5s,border-color .5s;
+  min-height:430px;display:flex;flex-direction:column;
+  isolation:isolate;cursor:pointer;
+  transform-style:preserve-3d;animation:leafFloat 4s ease-in-out infinite alternate;
+}
+.card:hover{border-color:rgba(216,178,106,.55);box-shadow:0 44px 100px rgba(0,0,0,.7)}
+.card::before{
+  content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 48%,transparent 62%);
+  transform:translateX(-110%);transition:transform .9s cubic-bezier(.2,.8,.25,1);
+}
+.card:hover::before{transform:translateX(110%)}
+.card-media{position:absolute;inset:0;z-index:-1}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.25,1),filter .6s;filter:brightness(1.03) saturate(1.24) contrast(1.07)}
+.card:hover .card-media img{transform:scale(1.09);filter:brightness(1.08) saturate(1.34) contrast(1.09);will-change:transform}
+.card-media::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(24,38,56,.2) 0%,rgba(24,38,56,.15) 40%,rgba(24,38,56,.88) 100%);
+}
+.card-body{
+  margin-top:auto;padding:28px;
+  background:linear-gradient(180deg,rgba(23,51,74,.02),rgba(23,51,74,.28) 52%,rgba(18,42,64,.68) 92%);
+  border-top:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  position:relative;
+}
+.card-body::after{content:'';position:absolute;left:20px;right:20px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,252,.55),rgba(232,197,132,.45),transparent);opacity:.75;pointer-events:none}
+.card-kicker{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+}
+.chip{
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  padding:6px 14px;border-radius:100px;
+  background:rgba(255,255,255,.1);backdrop-filter:blur(8px);
+  border:1px solid var(--stroke);color:var(--gold-soft);
+}
+.card-cn{font-family:var(--font-cn);font-size:1.9rem;font-weight:600;letter-spacing:.08em;line-height:1.2;color:#fff;text-shadow:0 2px 16px rgba(8,18,32,.55)}
+.card-title{font-family:var(--font-display);font-size:1.7rem;font-weight:600;margin:8px 0 10px;letter-spacing:.02em;color:#fff;text-shadow:0 2px 16px rgba(8,18,32,.55)}
+.card-desc{color:#cfd6dd;font-size:.92rem;font-weight:300;max-width:400px}
+.card-meta{
+  display:flex;gap:18px;margin-top:20px;padding-top:18px;border-top:1px solid var(--stroke);
+  font-size:.72rem;letter-spacing:.12em;color:#e8f1f8;text-shadow:0 1px 8px rgba(8,18,32,.5);text-transform:uppercase;
+}
+.card-meta b{color:var(--gold-soft);font-weight:500;display:block;font-size:.82rem}
+.card-link{
+  position:absolute;right:22px;top:22px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;text-decoration:none;color:var(--paper);
+  background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--stroke);
+  transition:.4s;opacity:0;transform:translateX(10px);z-index:4;
+}
+.card:hover .card-link{opacity:1;transform:none}
+.card-link:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.card-gallery-pill{
+  position:absolute;left:18px;top:18px;z-index:4;display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:100px;background:rgba(16,28,44,.45);backdrop-filter:blur(10px);
+  border:1px solid var(--stroke);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.88);transition:.35s;text-shadow:0 1px 8px rgba(0,0,0,.6);
+}
+.card-gallery-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.card:hover .card-gallery-pill{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.card:hover .card-gallery-pill .dot{background:var(--vermilion);box-shadow:0 0 10px var(--vermilion)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.card.tilting{transition:none!important}
+@keyframes leafFloat{from{translate:0 3px;rotate:.28deg}to{translate:0 -3px;rotate:-.28deg}}
+.grid .card:nth-child(2){animation-delay:-1.3s}
+.grid .card:nth-child(3){animation-delay:-2.6s}
+.grid .card:nth-child(4){animation-delay:-3.9s}
+.grid .card:nth-child(5){animation-delay:-.8s}
+.grid .card:nth-child(6){animation-delay:-5.1s}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+
+.card.feature{grid-column:span 2;min-height:520px}
+@media(max-width:900px){.card.feature{grid-column:span 1}}
+
+/* ---------- featured strip ---------- */
+.strip{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1px;
+  background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.55);border-radius:var(--radius);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 24px 60px rgba(0,0,0,.3);
+  margin-top:90px;
+}
+.strip .cell{
+  background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,.18));padding:34px 26px;text-align:center;transition:.4s;
+}
+.strip .cell:hover{background:linear-gradient(160deg,rgba(216,178,106,.16),rgba(255,255,255,.03))}
+.strip .num{font-family:var(--font-display);font-size:2.4rem;color:#9a742f;font-weight:600;line-height:1}
+.strip .lbl{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+
+/* ---------- quote band ---------- */
+.quote-band{
+  padding:120px 5vw;text-align:center;position:relative;
+  border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);
+  background:linear-gradient(180deg,rgba(216,178,106,.06),transparent);
+}
+.quote-band blockquote{
+  font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2.2rem);font-style:italic;font-weight:500;
+  max-width:820px;margin:0 auto 20px;color:#17334a;line-height:1.4;
+  padding:46px 42px;border-radius:26px;
+  background:linear-gradient(150deg,rgba(255,255,255,.38),rgba(255,255,255,.2));
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 70px rgba(0,0,0,.32);
+}
+.quote-band cite{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#9a742f;font-style:normal}
+
+/* ---------- lightbox : immersive full-screen ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:#7fb6cf;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.lb.open{opacity:1;pointer-events:auto}
+.lb-stage{position:absolute;inset:0;overflow:hidden;background:#7fb6cf;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lb-stage:focus{outline:none}
+.lb-stage:active{cursor:grabbing}
+.lb.chrome-hidden .lb-stage{cursor:none}
+.lb-media{position:absolute;inset:0;will-change:transform}
+.lb-media.snapping{transition:transform .55s cubic-bezier(.2,.8,.25,1)}
+.lb-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s cubic-bezier(.22,.61,.21,1),transform 1.5s cubic-bezier(.22,.61,.21,1);pointer-events:none;filter:saturate(1.08) brightness(1);-webkit-user-drag:none}
+.lb-media img.active{opacity:1;animation:kenburns 9s cubic-bezier(.25,.46,.45,.94) both;will-change:transform,opacity}
+@keyframes kenburns{0%{opacity:0;transform:scale(1.08)}16%{opacity:1;transform:scale(1.095)}100%{opacity:1;transform:scale(1.14) translate(-0.6%,.4%)}}
+.lb-shade-bottom{position:absolute;left:0;right:0;bottom:0;height:64%;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(12,22,36,.85) 0%,rgba(12,22,36,.60) 30%,rgba(12,22,36,.22) 56%,transparent 80%)}
+.lb-shade-top{position:absolute;left:0;right:0;top:0;height:170px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(12,22,36,.62),transparent)}
+.lb-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(125% 95% at 50% 42%,transparent 55%,rgba(0,0,0,.4) 100%)}
+/* story-style progress segments (fill over 8s, GPU scaleX) */
+.lb-segments{position:absolute;top:10px;left:22px;right:22px;z-index:12;display:flex;gap:6px;transition:opacity .45s ease,transform .45s ease}
+.lb-segments .seg{flex:1;height:18px;padding:7px 0;background:none;border:0;cursor:pointer;pointer-events:auto}
+.lb-segments .seg-track{display:block;height:3px;border-radius:100px;background:rgba(255,255,255,.3);overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.45)}
+.lb-segments .seg-fill{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;border-radius:100px;background:linear-gradient(90deg,var(--gold),#fff3cf);will-change:transform}
+.lb-segments .seg.done .seg-fill{transform:scaleX(1)}
+/* top chrome */
+.lb-top{position:absolute;top:28px;left:26px;right:26px;z-index:11;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;transition:opacity .45s ease,transform .45s ease}
+.lb-brand{display:flex;align-items:center;gap:12px;min-width:0;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.lb-brand .seal{flex:0 0 auto;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:var(--font-cn);font-weight:700;font-size:18px;background:linear-gradient(135deg,var(--vermilion),#8c2a1e);color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.lb-brand>span{min-width:0}
+.lb-brand-name{font-family:var(--font-display);font-size:1.08rem;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.lb-brand-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-body);font-size:.62rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);margin-top:3px}
+.lb-top-actions{display:flex;gap:10px;flex:0 0 auto}
+.lb-icon-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(18,42,64,.34);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:.3s;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.lb-icon-btn svg{width:18px;height:18px;fill:currentColor}
+.lb-icon-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-2px)}
+.lb-icon-btn:focus-visible,.lb-arrow:focus-visible,.lb-thumbs button:focus-visible,.lb-segments .seg:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.lb-close:hover{background:var(--vermilion);color:#fff;border-color:var(--vermilion)}
+/* arrows */
+.lb-arrow{position:absolute;top:33%;transform:translateY(-50%);z-index:9;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(16,28,44,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;transition:.3s;display:grid;place-items:center;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.lb-arrow:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-50%) scale(1.07)}
+.lb-arrow.prev{left:22px}
+.lb-arrow.next{right:22px}
+/* ghost index number */
+.lb-ghost{position:absolute;right:54px;top:92px;z-index:3;font-family:var(--font-display);font-weight:600;font-size:clamp(4.5rem,9vw,8.5rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.32);text-shadow:none;pointer-events:none;letter-spacing:.02em}
+.lb-ghost.pop{animation:ghostPop .7s cubic-bezier(.2,.8,.25,1) both}
+@keyframes ghostPop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.lb-arrow{display:none}}
+/* bottom-left caption : text over photo, shadowed by gradient (no box) */
+.lb-caption{position:absolute;left:48px;bottom:44px;z-index:8;max-width:600px;color:#fff;pointer-events:none;animation:captionIn .8s .15s cubic-bezier(.2,.8,.25,1) both}
+@keyframes captionIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.lb-caption .lb-kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.lb-caption .chip{background:rgba(18,42,64,.34);backdrop-filter:blur(10px)}
+.lb-caption .lb-cat{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.lb-caption .lb-cn{font-family:var(--font-cn);font-size:clamp(1.9rem,4vw,3.1rem);font-weight:600;letter-spacing:.1em;line-height:1.15;text-shadow:0 4px 26px rgba(0,0,0,.85),0 1px 4px rgba(0,0,0,.9)}
+.lb-caption h3{font-family:var(--font-display);font-size:clamp(1.8rem,3.6vw,2.9rem);font-weight:600;line-height:1.12;margin:6px 0 10px;text-shadow:0 4px 26px rgba(0,0,0,.85),0 1px 4px rgba(0,0,0,.9)}
+.lb-caption .lb-desc{color:rgba(255,255,255,.9);font-weight:300;font-size:.98rem;max-width:540px;text-shadow:0 2px 14px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transition:.3s}
+.lb-caption.expanded .lb-desc{-webkit-line-clamp:unset}
+.lb-more{pointer-events:auto;background:none;border:0;padding:4px 0 0;margin-top:6px;color:var(--gold-soft);font-family:var(--font-body);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.lb-more:hover{color:#fff}
+.lb-caption .lb-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lb-caption .lb-meta span{background:rgba(16,28,44,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.24);padding:8px 15px;border-radius:100px;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.78);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.lb-caption .lb-meta b{color:var(--gold-soft);font-weight:600;margin-right:7px}
+.lb-caption .lb-hint{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.66);text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.lb-caption .lb-hint::before{content:'';width:28px;height:1px;background:var(--gold)}
+/* thumbnails bottom-right */
+.lb-thumbs{position:absolute;right:48px;bottom:48px;z-index:9;display:flex;gap:10px;padding:10px;border-radius:18px;background:rgba(18,42,64,.34);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.55);box-shadow:0 20px 50px rgba(0,0,0,.4);max-width:44vw;overflow-x:auto;scrollbar-width:none;transition:opacity .45s ease,transform .45s ease}
+.lb-thumbs::-webkit-scrollbar{display:none}
+.lb-thumb{flex:0 0 auto;border:0;padding:0;background:none;cursor:pointer;border-radius:10px}
+.lb-thumbs img{width:72px;height:52px;object-fit:cover;border-radius:10px;opacity:.55;transition:.35s;display:block;border:2px solid transparent}
+.lb-thumb:hover img{opacity:.9;transform:scale(1.05)}
+.lb-thumb.active img{opacity:1;border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 16px rgba(216,178,106,.4)}
+/* swipe hint pill */
+.lb-swipe-hint{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:9;padding:10px 20px;border-radius:100px;background:rgba(16,28,44,.52);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;box-shadow:0 16px 40px rgba(0,0,0,.4);animation:hintFloat 2.2s ease-in-out infinite;transition:opacity .5s ease;pointer-events:none}
+@keyframes hintFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+.lb.swipe-hint-off .lb-swipe-hint{opacity:0}
+.lb.chrome-hidden .lb-top,.lb.chrome-hidden .lb-segments{opacity:0;pointer-events:none;transform:translateY(-8px)}
+.lb.chrome-hidden .lb-thumbs{opacity:0;pointer-events:none;transform:translateY(10px)}
+.lb.chrome-hidden .lb-arrow{opacity:0;pointer-events:none}
+.lb.chrome-hidden .lb-arrow.prev{transform:translateY(-50%) translateX(-10px)}
+.lb.chrome-hidden .lb-arrow.next{transform:translateY(-50%) translateX(10px)}
+.lb.chrome-hidden .lb-caption{opacity:.92}
+@media(max-width:900px){
+  .lb-ghost{display:none}
+  .lb-top{left:18px;right:18px;top:30px}
+  .lb-brand-name{max-width:38vw;font-size:.98rem}
+  .lb-icon-btn{width:42px;height:42px}
+  .lb-segments{left:14px;right:14px;top:8px}
+  .lb-arrow{width:44px;height:44px;font-size:1.35rem}
+  .lb-arrow.prev{left:12px}
+  .lb-arrow.next{right:12px}
+  .lb-caption{left:22px;right:22px;bottom:104px;max-width:none}
+  .lb-caption .lb-desc{-webkit-line-clamp:2;font-size:.92rem}
+  .lb-caption.expanded .lb-desc{-webkit-line-clamp:unset}
+  .lb-caption .lb-hint{display:none}
+  .lb-thumbs{left:14px;right:14px;bottom:14px;max-width:none;padding:8px}
+  .lb-thumbs img{width:58px;height:42px}
+  .lb-swipe-hint{bottom:auto;top:92px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lb-media img.active{animation:none}
+  .lb-swipe-hint{animation:none}
+  .lb-caption{animation:none}
+}
+
+/* ---------- back to top ---------- */
+.to-top{
+  position:fixed;right:24px;bottom:24px;z-index:55;width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--stroke);background:rgba(24,38,56,.7);backdrop-filter:blur(14px);
+  color:var(--gold-soft);font-size:1.2rem;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.4s;transform:translateY(10px);
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+
+/* ---------- footer ---------- */
+footer{
+  padding:80px 5vw 44px;text-align:center;
+  border-top:1px solid var(--stroke);
+  background:linear-gradient(180deg,transparent,rgba(24,38,56,.6));
+}
+.foot-seal{
+  width:56px;height:56px;margin:0 auto 22px;border-radius:14px;display:grid;place-items:center;
+  font-family:var(--font-cn);font-weight:700;font-size:24px;color:#fff;
+  background:linear-gradient(135deg,var(--vermilion),#8c2a1e);
+  box-shadow:0 16px 40px rgba(199,62,45,.3);
+}
+footer h3{font-family:var(--font-display);font-size:1.6rem;font-weight:600;margin-bottom:8px}
+footer p{color:var(--muted);font-weight:300;font-size:.85rem;max-width:480px;margin:0 auto 30px}
+.foot-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.foot-links a{
+  color:#17334a;text-decoration:none;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  padding:10px 18px;border-radius:100px;
+  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14));
+  border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 24px rgba(0,0,0,.28);
+  transition:.35s;
+}
+.foot-links a:hover{color:#fff;transform:translateY(-2px);border-color:rgba(216,178,106,.6)}
+.foot-links a:active{transform:scale(.96)}
+.foot-copy{font-size:.68rem;color:#54708c;letter-spacing:.1em}
+.foot-copy a{color:#8a6a2f;text-decoration:none}
+
+/* ---------- reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.25,1)}
+.reveal.in{opacity:1;transform:none}
+
+img{max-width:100%}
+*{-webkit-tap-highlight-color:transparent}
+@media(max-width:1024px){
+  .nav-links a{padding:9px 14px;font-size:.68rem}
+  .brand .txt{font-size:1.12rem}
+}
+@media(max-width:760px){
+  .hero{padding-top:120px}
+  section{padding:80px 5vw}
+  .card{min-height:380px}
+}
+@media(max-height:500px){
+  .lb-caption{bottom:80px}
+  .lb-caption .lb-cn{font-size:1.35rem}
+  .lb-caption h3{font-size:1.25rem;margin:2px 0 4px}
+  .lb-caption .lb-kicker{margin-bottom:6px}
+  .lb-caption .lb-desc,.lb-caption .lb-more{display:none}
+  .lb-caption .lb-meta{margin-top:10px}
+  .lb-caption .lb-meta span{padding:6px 11px}
+  .lb-thumbs img{width:52px;height:38px}
+  .lb-ghost{display:none}
+  .lb-arrow{display:none}
+  .lb-top{top:20px}
+  .lb-swipe-hint{display:none}
+  .hero{padding:110px 5vw 70px}
+  .scroll-hint{display:none}
+}
+@media(max-width:380px){
+  .lb-top-actions{gap:6px}
+  .lb-icon-btn{width:38px;height:38px}
+  .lb-brand .seal{width:34px;height:34px;font-size:15px}
+  .lb-brand-sub{white-space:nowrap}
+  .lb-brand-name{max-width:34vw}
+  .hero-actions .btn{padding:14px 24px}
+  .nav-links a{padding:9px 12px}
+}
+@media(max-width:480px){
+  .lb-swipe-hint{display:none}
+  .lb-caption .lb-cn{font-size:1.55rem}
+  .lb-caption h3{font-size:1.45rem}
+  .lb-caption .lb-desc{font-size:.88rem}
+  .lb-caption .lb-meta span{padding:7px 12px;font-size:.62rem}
+  .lb-caption .lb-kicker{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-aura" aria-hidden="true"></div>
+<canvas id="waterBg" aria-hidden="true"></canvas>
+<div id="rippleLayer" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a class="brand" href="#top">
+    <span class="seal">华</span>
+    <span class="txt">Wander China<small>Middle Kingdom Journeys</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#nature">Nature</a>
+    <a href="#tech">Tech Cities</a>
+    <a href="#heritage">Heritage</a>
+    <a class="nav-cta" href="#plan">Plan a Journey</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-media" id="heroMedia">
+    <div class="hero-triptych">
+      <a class="ht-panel ht-nature" href="#nature" aria-label="Explore Nature"><img src="assets/img/mirror-lake-jiuzhaigou-b4023b-1920.jpg" srcset="assets/img/mirror-lake-jiuzhaigou-b4023b-640.jpg 640w, assets/img/mirror-lake-jiuzhaigou-b4023b-1280.jpg 1280w, assets/img/mirror-lake-jiuzhaigou-b4023b-1920.jpg 1920w" sizes="34vw" alt="" fetchpriority="high" decoding="async"><span class="ht-label"><b>自然</b>Nature</span></a>
+      <a class="ht-panel ht-tech" href="#tech" aria-label="Explore Tech Cities"><img src="assets/img/canton-tower-at-night-1-efceb8-1920.jpg" srcset="assets/img/canton-tower-at-night-1-efceb8-640.jpg 640w, assets/img/canton-tower-at-night-1-efceb8-1280.jpg 1280w, assets/img/canton-tower-at-night-1-efceb8-1920.jpg 1920w" sizes="34vw" alt="" decoding="async"><span class="ht-label"><b>都会</b>Tech Cities</span></a>
+      <a class="ht-panel ht-heritage" href="#heritage" aria-label="Explore Heritage"><img src="assets/img/temple-of-heaven-20160323-01-5f1020-1920.jpg" srcset="assets/img/temple-of-heaven-20160323-01-5f1020-640.jpg 640w, assets/img/temple-of-heaven-20160323-01-5f1020-1280.jpg 1280w, assets/img/temple-of-heaven-20160323-01-5f1020-1920.jpg 1920w" sizes="34vw" alt="" decoding="async"><span class="ht-label"><b>历史</b>Heritage</span></a>
+    </div>
+  </div>
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="dot"></span> Explore the Middle Kingdom</span>
+    <h1>Where <em>Ancient Dragons</em> Rise Over Cities of Light</h1>
+    <p class="hero-cn">山河入梦 · 万里长歌</p>
+    <p class="hero-sub">From jade-green river karsts to neon skylines and imperial walls — trace five thousand years of civilisation through the landscapes that made it. Click any place to open its gallery.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#nature">Begin the Journey</a>
+      <button class="btn btn-ghost" id="heroGalleryBtn" type="button">▶ &nbsp;Featured Gallery</button>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>中国 · 山河 · 古城 · 长城 · 江南 · 敦煌 · 拉萨 · 上海 · 黄山 · 张家界 · 兵马俑 · 西湖 · 阳朔 · 丽江 · 平遥 · </span>
+    <span>中国 · 山河 · 古城 · 长城 · 江南 · 敦煌 · 拉萨 · 上海 · 黄山 · 张家界 · 兵马俑 · 西湖 · 阳朔 · 丽江 · 平遥 · </span>
+  </div>
+</div>
+
+<!-- ================= NATURE ================= -->
+<section id="nature">
+  <div class="section-head reveal">
+    <span class="tag">01 — Natural Wonders</span>
+    <h2>Mountains that <span>touch the clouds</span></h2>
+    <p>China's terrain is a living scroll painting: mist-veined peaks, waterfalls threaded through karst, and lakes so clear they mirror the sky itself.</p>
+  </div>
+  <div class="grid" id="grid-nature"></div>
+  <div class="strip reveal">
+    <div class="cell"><div class="num" data-count="28000" data-suffix="+">0</div><div class="lbl">UNESCO Sites Worldwide</div></div>
+    <div class="cell"><div class="num" data-count="5">0</div><div class="lbl">Sacred Mountains</div></div>
+    <div class="cell"><div class="num" data-count="5500" data-suffix=" km">0</div><div class="lbl">Great Wall Length</div></div>
+    <div class="cell"><div class="num" data-count="80" data-suffix="%">0</div><div class="lbl">Forest Coverage (Jiuzhaigou)</div></div>
+  </div>
+</section>
+
+<!-- ================= TECH CITIES ================= -->
+<section id="tech">
+  <div class="section-head reveal">
+    <span class="tag">02 — Tech-Savvy Cities</span>
+    <h2>Skylines that <span>never sleep</span></h2>
+    <p>China rebuilt itself in a generation. These are the metropolises of glass, maglev and neon — where the future arrives early and stays late.</p>
+  </div>
+  <div class="grid" id="grid-tech"></div>
+</section>
+
+<!-- ================= HERITAGE ================= -->
+<section id="heritage">
+  <div class="section-head reveal">
+    <span class="tag">03 — Traditional Cities</span>
+    <h2>Empires in <span>stone and silk</span></h2>
+    <p>Before the skyscrapers there were dynasties. Walk the walls, courtyards and water towns that held five thousand years of imperial China in timber and brick.</p>
+  </div>
+  <div class="grid" id="grid-heritage"></div>
+</section>
+
+<!-- ================= QUOTE ================= -->
+<div class="quote-band">
+  <blockquote class="reveal">"The tourism that sells China is not an itinerary. It is the moment the mist parts and a mountain appears — and you understand why an empire named itself after it."</blockquote>
+  <cite class="reveal">— On the Middle Kingdom</cite>
+</div>
+
+<!-- ================= PLAN ================= -->
+<section id="plan" style="padding-bottom:40px">
+  <div class="section-head reveal" style="text-align:center;margin:0 auto 50px">
+    <span class="tag" style="justify-content:center">04 — Plan Your Journey</span>
+    <h2>Five routes, <span>one country</span></h2>
+    <p style="margin-left:auto;margin-right:auto">Curated itineraries that weave nature, tech and tradition into a single passage through China.</p>
+  </div>
+  <div class="grid">
+    <article class="card reveal" style="min-height:300px" data-open="shanghai" tabindex="0" role="button" aria-label="Open Shanghai gallery">
+      <span class="card-gallery-pill"><span class="dot"></span>View gallery</span>
+      <div class="card-media"><img src="assets/img/civic-center-shenzhen-lianhuashan-park-2018-9-ni-95d623-1280.jpg" srcset="assets/img/civic-center-shenzhen-lianhuashan-park-2018-9-ni-95d623-640.jpg 640w, assets/img/civic-center-shenzhen-lianhuashan-park-2018-9-ni-95d623-1280.jpg 1280w" sizes="(max-width:900px) 100vw, 50vw" alt="Shenzhen Civic Center at night" loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="card-cn">未来线</p>
+        <h3 class="card-title">The Future Line</h3>
+        <p class="card-desc">Shanghai → Hangzhou → Shenzhen → Guangzhou. Maglev, skylines and the Pearl River delta in nine days.</p>
+      </div>
+    </article>
+    <article class="card reveal" style="min-height:300px" data-open="huangshan" tabindex="0" role="button" aria-label="Open Huangshan gallery">
+      <span class="card-gallery-pill"><span class="dot"></span>View gallery</span>
+      <div class="card-media"><img src="assets/img/1-li-jiang-guilin-yangshuo-2011-92b8fa-1280.jpg" srcset="assets/img/1-li-jiang-guilin-yangshuo-2011-92b8fa-640.jpg 640w, assets/img/1-li-jiang-guilin-yangshuo-2011-92b8fa-1280.jpg 1280w" sizes="(max-width:900px) 100vw, 50vw" alt="Li River at Yangshuo" loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="card-cn">山水线</p>
+        <h3 class="card-title">The Mountain &amp; Water Line</h3>
+        <p class="card-desc">Huangshan → Jiuzhaigou → Guilin → Zhangjiajie. China's landscape scroll, painted across twelve days.</p>
+      </div>
+    </article>
+    <article class="card reveal" style="min-height:300px" data-open="forbidden" tabindex="0" role="button" aria-label="Open Forbidden City gallery">
+      <span class="card-gallery-pill"><span class="dot"></span>View gallery</span>
+      <div class="card-media"><img src="assets/img/67054-the-great-wall-mutianyu-eff587-1280.jpg" srcset="assets/img/67054-the-great-wall-mutianyu-eff587-640.jpg 640w, assets/img/67054-the-great-wall-mutianyu-eff587-1280.jpg 1280w" sizes="(max-width:900px) 100vw, 50vw" alt="Great Wall at Mutianyu" loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="card-cn">帝线</p>
+        <h3 class="card-title">The Imperial Line</h3>
+        <p class="card-desc">Beijing → Xi'an → Pingyao → Dunhuang. Along the walls and tombs of the dynasties, eight days.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-seal">华</div>
+  <h3>Wander China</h3>
+  <p>A curated guide to the natural wonders, tech cities and ancient towns of the Middle Kingdom. All photography courtesy of Wikimedia Commons contributors.</p>
+  <div class="foot-links">
+    <a href="#nature">Nature</a>
+    <a href="#tech">Tech Cities</a>
+    <a href="#heritage">Heritage</a>
+    <a href="#plan">Plan</a>
+  </div>
+  <p class="foot-copy">© 2026 Wander China · Images via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<!-- ================= LIGHTBOX : FULL-SCREEN IMMERSIVE GALLERY ================= -->
+<div class="lb" id="lightbox" aria-hidden="true">
+  <div class="lb-stage" id="lbStage" tabindex="-1" role="dialog" aria-modal="true" aria-label="Place photo gallery">
+    <div class="lb-media" id="lbMedia">
+      <img id="lbImgA" alt="" decoding="async">
+      <img id="lbImgB" alt="" decoding="async">
+    </div>
+    <div class="lb-shade-bottom" aria-hidden="true"></div>
+    <div class="lb-shade-top" aria-hidden="true"></div>
+    <div class="lb-vignette" aria-hidden="true"></div>
+    <div class="lb-ghost" id="lbGhost" aria-hidden="true">01</div>
+
+    <div class="lb-segments" id="lbSegments" aria-label="Gallery progress"></div>
+
+    <div class="lb-top">
+      <div class="lb-brand">
+        <span class="seal">华</span>
+        <span>
+          <span class="lb-brand-name" id="lbBrandName">Gallery</span>
+          <span class="lb-brand-sub" id="lbCount">01 / 05 · Wander China</span>
+        </span>
+      </div>
+      <div class="lb-top-actions">
+        <button class="lb-icon-btn" id="lbPlayPause" type="button" aria-label="Pause slideshow" title="Pause / play (Space)"></button>
+        <button class="lb-icon-btn" id="lbFs" type="button" aria-label="Toggle full screen" title="Full screen (F)"></button>
+        <button class="lb-icon-btn lb-close" id="lbClose" type="button" aria-label="Close gallery" title="Close (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 4.6 12 10.2l5.6-5.6L19.4 6.4 13.8 12l5.6 5.6-1.8 1.8L12 13.8l-5.6 5.6-1.8-1.8L10.2 12 4.6 6.4z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <button class="lb-arrow prev" id="lbPrev" type="button" aria-label="Previous image">‹</button>
+    <button class="lb-arrow next" id="lbNext" type="button" aria-label="Next image">›</button>
+
+    <div class="lb-swipe-hint" id="lbSwipeHint">← &nbsp;Drag to explore · Autoplays every 8s&nbsp; →</div>
+
+    <aside class="lb-caption" id="lbCaption">
+      <div class="lb-kicker">
+        <span class="chip" id="lbRegion"></span>
+        <span class="lb-cat" id="lbCategory"></span>
+      </div>
+      <p class="lb-cn" id="lbCn"></p>
+      <h3 id="lbName"></h3>
+      <p class="lb-desc" id="lbDesc"></p>
+      <button class="lb-more" id="lbMore" type="button" aria-expanded="false">Read more ↓</button>
+      <div class="lb-meta" id="lbMeta"></div>
+      <p class="lb-hint">Drag / swipe · ← → · Space pauses · Esc closes</p>
+    </aside>
+
+    <div class="lb-thumbs" id="lbThumbs" aria-label="Photo thumbnails"></div>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const PLACES=[
+{id:"zhangjiajie",cat:"nature",feature:true,name:"Zhangjiajie — The Avatar Mountains",cn:"张家界",region:"Hunan Province",
+ img:"assets/img/zhangjiajie-at-dawn-1-491eba-1920.jpg",
+ gallery:["assets/img/zhangjiajie-at-dawn-1-491eba-1920.jpg","assets/img/tianmen-38330-zhangjiajie-49047525877-456ce1-1920.jpg","assets/img/zhangjiajieglassbyhighestbridges-1399bd-1920.jpg","assets/img/tianmen-mountain-temple-i-30000795430-35844a-1920.jpg","assets/img/monts-tianzi-et-t-l-ph-rique-zhangjiajie-2026-976fb3-1920.jpg"],
+ desc:"Three thousand sandstone pillars pierce a sea of fog, the inspiration for the floating mountains of Pandora. Glass elevations and cliff-side walkways put this otherworldly park within reach.",
+ long:"Wulingyuan's stone forest was carved by mist and time into three thousand vertical pillars. Ride the glass-bottom elevator at Tianmen Mountain, walk the plank roads above the valley, and watch the fog roll through the sandstone like a slow sea.",
+ season:"Apr – Oct",highlight:"First Bridge Under Heaven",unesco:"Wulingyuan · 1992"},
+{id:"jiuzhaigou",cat:"nature",name:"Jiuzhaigou Valley",cn:"九寨沟",region:"Sichuan",
+ img:"assets/img/1-jiuzhaigou-valley-wu-hua-hai-2011b-28a431-1920.jpg",
+ gallery:["assets/img/1-jiuzhaigou-valley-wu-hua-hai-2011b-28a431-1920.jpg","assets/img/mirror-lake-jiuzhaigou-b4023b-1920.jpg","assets/img/long-lake-jiuzhaigou-41aba2-1920.jpg","assets/img/jiuzhaigou-sichuan-china-panda-lake-02-8f61fd-1920.jpg","assets/img/jade-ribbon-jiuzhaigou-8b2874-1920.jpg"],
+ desc:"Turquoise lakes stacked with waterfalls in a Tibetan-plateau reserve, where every shade of blue is real — and every reflection is perfect.",
+ long:"Jiuzhaigou's limestone lakes glow in impossible blues because of calcium and algae. Walk the boardwalks past Nuorilang falls, mirror the sky in Five-Color Lake, and listen for the Tibetan prayer flags above the valley.",
+ season:"Sep – Nov",highlight:"Five-Color Lake",unesco:"1992"},
+{id:"huangshan",cat:"nature",name:"Huangshan — Yellow Mountain",cn:"黄山",region:"Anhui",
+ img:"assets/img/huangshan-pic-4-1d0bf6-1920.jpg",
+ gallery:["assets/img/huangshan-pic-4-1d0bf6-1920.jpg","assets/img/sommet-d-un-pic-huangshan-0ef263-1920.jpg","assets/img/huangshan-pine-20141109-108106-1920.jpg","assets/img/shitao02-e41de2-1920.jpg"],
+ desc:"Granite peaks wrapped in a sea of clouds, gnarled pines and hot springs. The mountain Chinese painters have idealised for a thousand years.",
+ long:"Eighty named peaks rise above a sea of clouds, joined by pines that grow out of sheer granite. Hiking the Grand Canyon route at dawn, then soaking in the hot springs below, is the classic Huangshan ritual.",
+ season:"Year-round",highlight:"Sea-Peak Sunrise",unesco:"1990"},
+{id:"guilin",cat:"nature",name:"Li River &amp; Guilin Karst",cn:"漓江",region:"Guangxi",
+ img:"assets/img/87318-li-river-c33c40-1920.jpg",
+ gallery:["assets/img/87318-li-river-c33c40-1920.jpg","assets/img/guilin-579528340-e907ef-1920.jpg","assets/img/1-li-jiang-guilin-yangshuo-2011-92b8fa-1920.jpg","assets/img/1-pano-cuiping-yangshuo-2016-1b92ac-1920.jpg"],
+ desc:"Ride a bamboo raft past blade-like karst peaks mirrored in a glassy river — the scenery printed on the banknote for good reason.",
+ long:"The Li River slides between karst hills that look painted onto the water. Cruise Yangshuo's cormorant fishermen at dusk, cycle the rice fields outside the town, and climb Sun Moon Lake's limestone arches.",
+ season:"Apr – Oct",highlight:"Yangshuo & Moon Hill"},
+{id:"threegorges",cat:"nature",name:"Three Gorges",cn:"长江三峡",region:"Yangtze",
+ img:"assets/img/qutang-gorge-on-changjiang-4bc6db-1920.jpg",
+ gallery:["assets/img/qutang-gorge-on-changjiang-4bc6db-1920.jpg","assets/img/377e9f-1920.jpg","assets/img/cruise-boats-on-yangtze-070794-1920.jpg"],
+ desc:"Cruise the Yangtze between cliffs that hold the river between mountains — where the poetry of Li Bai still echoes off the gorge walls.",
+ long:"The Yangtze cuts through three gorges over 120 km of cliffs and rapids. The river cruise from Yichang to Chongqing passes the 10-yuan note scenery, ancient plank-road cliffs and the dam that changed the river forever.",
+ season:"Mar – May",highlight:"Qutang Gorge"},
+{id:"mounttai",cat:"nature",name:"Mount Tai",cn:"泰山",region:"Shandong",
+ img:"assets/img/sunrise-at-mount-taishan-2012-07-panoramio-a47201-1920.jpg",
+ gallery:["assets/img/sunrise-at-mount-taishan-2012-07-panoramio-a47201-1920.jpg","assets/img/mount-tai-zeng-fu-temple-2006-09-4f43a2-1920.jpg","assets/img/50304-taishan-49055660366-711bdb-1920.jpg"],
+ desc:"The most revered of the Five Sacred Mountains, climbed by emperors for two millennia. Watch the sunrise from the Southern Heavenly Gate.",
+ long:"Emperors climbed Tai for 2,000 years to declare the mandate of heaven. Hike the 6,000 steps at night from red lanterns to the Southern Heavenly Gate, and watch the sun break over a sea of clouds.",
+ season:"Sep – Nov",highlight:"Sunrise Climb",unesco:"1987"},
+{id:"kanas",cat:"nature",name:"Kanas Lake",cn:"喀纳斯湖",region:"Xinjiang",
+ img:"assets/img/lakekanas-cd365b-1920.jpg",
+ gallery:["assets/img/lakekanas-cd365b-1920.jpg","assets/img/kanas-lake-winter-2fdc55-1920.jpg","assets/img/kanas-lake-altay-china-unsplash-95f6fe-1920.jpg","assets/img/lake-kanas-a04255-1920.jpg"],
+ desc:"A glacial lake of impossible blue tucked in the Altai mountains, where Siberian taiga meets grassy valleys and legends of the lake monster.",
+ long:"Kanas sits where the Altai crosses into Siberia — turquoise water, Tuva legends and golden birches in September. Hike the Moonlit Bay loop and watch the lake change colour with the light.",
+ season:"Sep – Oct",highlight:"Moonlit Bay"},
+{id:"tigerleaping",cat:"nature",name:"Tiger Leaping Gorge",cn:"虎跳峡",region:"Yunnan",
+ img:"assets/img/tiger-leaping-gorge-canyon-close-up-view-650bb9-1920.jpg",
+ gallery:["assets/img/tiger-leaping-gorge-canyon-close-up-view-650bb9-1920.jpg","assets/img/tiger-leaping-gorge-bridge-0fd9bc-1920.jpg","assets/img/tiger-leaping-gorge-december-2006-7b9a3d-1920.jpg","assets/img/761034-1920.jpg"],
+ desc:"The Jinsha River tears through a gorge 3,800 m deep between Jade Dragon and Dragon Snow mountains — China's most dramatic trek.",
+ long:"Tiger Leaping Gorge is a 17 km canyon where the Jinsha runs 3,800 m below the peaks. The upper trek along the cliff paths, with views into Tibet-side snow mountains, is one of the world's great walks.",
+ season:"Nov – Apr",highlight:"28 Bridges & Middle Trail"},
+{id:"mounthua",cat:"nature",name:"Mount Hua",cn:"华山",region:"Shaanxi",
+ img:"assets/img/1-mount-hua-shan-china-2011-d9e0c4-1920.jpg",
+ gallery:["assets/img/1-mount-hua-shan-china-2011-d9e0c4-1920.jpg","assets/img/hua-shan-187c53-1920.jpg","assets/img/thousand-feet-f8f406-1920.jpg","assets/img/1-mount-hua-shan-steps-2011-6754bc-1920.jpg"],
+ desc:"The western sacred mountain of sheer granite cliffs, chained plank walks and Daoist temples hanging over the void.",
+ long:"Hua is the most vertical of the Five Sacred Mountains. Chain your way along the Plank Walk in the Sky, sleep on the summit town, and watch the sunrise from the Southern Peak over a sea of clouds.",
+ season:"Apr – Oct",highlight:"Plank Walk in the Sky"},
+{id:"lugu",cat:"nature",name:"Lugu Lake",cn:"泸沽湖",region:"Sichuan / Yunnan",
+ img:"assets/img/lugu-lake-from-lige-observation-deck-20230930180-2cd13a-1920.jpg",
+ gallery:["assets/img/lugu-lake-from-lige-observation-deck-20230930180-2cd13a-1920.jpg","assets/img/the-glassy-waters-of-lugu-lake-9d1de9-1920.jpg","assets/img/lugu-lake-view-from-cable-car-august-2018-2-d53294-1920.jpg"],
+ desc:"A high plateau lake of glassy blue, home to the Mosuo people and their famous walking marriages.",
+ long:"Lugu sits at 2,700 m between Sichuan and Yunnan, ringed by grassland and the Mosuo villages. Take the boat to Li'wu Island, learn the walking-marriage customs, and watch the sunset from the Lighthouse.",
+ season:"Mar – Jun · Sep – Nov",highlight:"Mosuo culture & islands"},
+{id:"longji",cat:"nature",name:"Longji Rice Terraces",cn:"龙脊梯田",region:"Guangxi",
+ img:"assets/img/longsheng-rice-terraces-87849-longsheng-49040768-5bc8d7-1920.jpg",
+ gallery:["assets/img/longsheng-rice-terraces-87849-longsheng-49040768-5bc8d7-1920.jpg","assets/img/longji-rice-terraces-2023-10-11-kaur-virunurm-3313bd-1920.jpg","assets/img/1-ping-an-longji-terrace-2011-ecfec5-1920.jpg"],
+ desc:"Hairpin terraces carved into the mountains by the Zhuang people — a staircase of water and sky.",
+ long:"The Longji terraces climb 1,100 m of mountain in hairpin curves, built over 600 years by Zhuang and Yao farmers. Visit in May when the flooded terraces mirror the sky, or in October when they turn gold.",
+ season:"May – Jun · Sep – Oct",highlight:"Ping'an sunset view"},
+
+{id:"shanghai",cat:"tech",feature:true,name:"Shanghai — The Bund &amp; Pudong",cn:"上海 · 外滩",region:"Shanghai",
+ img:"assets/img/blue-hour-view-of-the-bund-from-the-shanghai-wor-860dfe-1920.jpg",
+ gallery:["assets/img/blue-hour-view-of-the-bund-from-the-shanghai-wor-860dfe-1920.jpg","assets/img/shanghai-skyline-from-the-bund-646330-1920.jpg","assets/img/20191114-shanghai-tower-2-f28670-1920.jpg"],
+ desc:"Colonial grandeur on one bank, a forest of super-talls on the other. Shanghai stacks its whole century of history into a single waterfront walk.",
+ long:"Cross the Huangpu at dusk and watch the Bund's colonial banks turn to gold behind Pudong's tower forest. Shanghai Tower's observation deck sits at 632 m; the maglev at the airport hits 431 km/h.",
+ season:"Oct – Nov",highlight:"Shanghai Tower, 632 m"},
+{id:"shenzhen",cat:"tech",name:"Shenzhen — Silicon Delta",cn:"深圳 · 福田",region:"Shenzhen",
+ img:"assets/img/commercial-area-of-futian-to-east2020-e3c769-1920.jpg",
+ gallery:["assets/img/commercial-area-of-futian-to-east2020-e3c769-1920.jpg","assets/img/dameisha-beach-230530-1-f57259-1920.jpg","assets/img/coco-park-at-night-shenzhen-china-43d2a0-1920.jpg","assets/img/civic-center-shenzhen-lianhuashan-park-2018-9-ni-95d623-1920.jpg"],
+ desc:"From a fishing village to a city of 17 million in 40 years. Futian's illuminated grids and drone shows are the face of the new economy.",
+ long:"Shenzhen grew from a border town to a tech capital in one generation. Ride the Futian light grid at night, watch the drone shows over Lianhuashan, and surf at Dameisha on the weekend.",
+ season:"Mar – Apr",highlight:"Ping An Finance Centre"},
+{id:"hangzhou",cat:"tech",name:"Hangzhou — The Digital Garden",cn:"杭州 · 钱江新城",region:"Zhejiang",
+ img:"assets/img/4-cropped-6b3bd6-1920.jpg",
+ gallery:["assets/img/4-cropped-6b3bd6-1920.jpg","assets/img/west-lake-2025-06-02-0000cd-1920.jpg","assets/img/china-hangzhou-west-lake-view-of-jixian-pavilion-a6df19-1920.jpg"],
+ desc:"Headquarters of Alibaba and cashless living, wrapped around West Lake. Cash, cars and even street vendors run on a QR code here.",
+ long:"Hangzhou pairs West Lake's willow arches with Alibaba's campuses and the Qianjiang light show. Rent a bike around the lake, then watch the fountain orchestras light up the new town at night.",
+ season:"Mar – May",highlight:"Hangzhou Orb light show"},
+{id:"beijing",cat:"tech",name:"Beijing — The Capital Grid",cn:"北京 · 国贸",region:"Beijing",
+ img:"assets/img/skyline-of-beijing-cbd-with-b-5906-approaching-2-2d9702-1920.jpg",
+ gallery:["assets/img/skyline-of-beijing-cbd-with-b-5906-approaching-2-2d9702-1920.jpg","assets/img/beijing-cbd-viewed-from-guomao-panoramio-6bc707-1920.jpg"],
+ desc:"Guomao's towers rise beside temples and hutong. A city of 21 million where 800-year-old alleys share the skyline with the CCTV headquarters.",
+ long:"Beijing layers the imperial axis with Guomao's glass towers and 700 km of hutong. Cycle the moat at dawn, sip tea in a drum-tower alley, then end with the CBD night drive under the China Zun.",
+ season:"Sep – Oct",highlight:"CBD night drive"},
+{id:"guangzhou",cat:"tech",name:"Guangzhou — Pearl Delta",cn:"广州 · 广州塔",region:"Guangzhou",
+ img:"assets/img/canton-tower-at-night-1-efceb8-1920.jpg",
+ gallery:["assets/img/canton-tower-at-night-1-efceb8-1920.jpg","assets/img/canton-tower-20241027-cropped-16ae7f-1920.jpg"],
+ desc:"The Canton Tower curves like a slender waist over the Pearl River, above a city of dim sum, trade and ten million rooftop markets.",
+ long:"Guangzhou is the Canton of dim sum and the Pearl River delta's engine. Walk Huacheng Square at night, ride the Canton Tower's sky walk at 450 m, and eat your way through Xiangzhou's old quarters.",
+ season:"Oct – Dec",highlight:"Sky walk at 450 m"},
+{id:"chongqing",cat:"tech",name:"Chongqing — Mountain of Cyberpunk",cn:"重庆 · 山城",region:"Chongqing",
+ img:"assets/img/september-2025-in-chongqing-05-5a77f4-1920.jpg",
+ gallery:["assets/img/september-2025-in-chongqing-05-5a77f4-1920.jpg","assets/img/chongqing-great-hall-of-the-people-2017-50ed1d-1920.jpg","assets/img/chongqing-grand-theatre-01-dd22b9-1920.jpg","assets/img/chongqing-art-museum-night-0b13ba-1920.jpg"],
+ desc:"Monorails pass through buildings, rivers stack under bridges, and neon reflections multiply on the Jialing. The most cinematic city in China.",
+ long:"Chongqing stacks its bridges, monorails and hotpot steamers into one of China's most cinematic cities. Ride Line 2 through Guanggyuan station, watch Hongya Cave glow at the river, and cross the Yangtze on the cable car.",
+ season:"May – Jun",highlight:"Hongya Cave at night"},
+{id:"wuhan",cat:"tech",name:"Wuhan — River of Towers",cn:"武汉 · 黄鹤楼",region:"Hubei",
+ img:"assets/img/wuhanskyline-6b51b5-1920.jpg",
+ gallery:["assets/img/wuhanskyline-6b51b5-1920.jpg","assets/img/f09961-1920.jpg"],
+ desc:"The Yellow Crane Tower watches three rivers meet. Wuhan is the giant between Shanghai and Chengdu — bridges, universities and early-morning hot noodles.",
+ long:"Wuhan sits where the Han meets the Yangtze. Climb the Yellow Crane Tower for the river view, cross the bridge at dawn, and eat guozaoji at any of the night markets.",
+ season:"Oct – Nov",highlight:"Yellow Crane Tower at dusk"},
+{id:"xiamen",cat:"tech",name:"Xiamen — Garden Island",cn:"厦门 · 鼓浪屿",region:"Fujian",
+ img:"assets/img/xiamen-night-cityscape-2018-flickr-jaykhuang-516c73-1920.jpg",
+ gallery:["assets/img/xiamen-night-cityscape-2018-flickr-jaykhuang-516c73-1920.jpg","assets/img/entrance-to-amoy-70eed7-1920.jpg","assets/img/gulangyu-ferry-terminal-panoramio-8c991b-1920.jpg"],
+ desc:"A subtropical garden city of ferries, banyan roads and the car-free island of Gulangyu — China's most photogenic coastline.",
+ long:"Xiamen is islands, ferries and banyan-shaded streets. Take the 8-minute ferry to Gulangyu's piano island, cycle the ring road, and watch the sunset from Zhenru Bridge.",
+ season:"Mar – May · Oct – Dec",highlight:"Gulangyu ferry at dusk"},
+
+{id:"forbidden",cat:"heritage",feature:true,name:"The Forbidden City",cn:"紫禁城",region:"Beijing",
+ img:"assets/img/gate-of-supreme-harmony-20160826-4-022faf-1920.jpg",
+ gallery:["assets/img/gate-of-supreme-harmony-20160826-4-022faf-1920.jpg","assets/img/forbiden-city-beijing-china-panoramio-18-2b09fd-1920.jpg","assets/img/forbiddencity-59f-8c98e7-1920.jpg","assets/img/forbidden-city-25737200388-404ae1-1920.jpg","assets/img/the-forbidden-city-view-from-coal-hill-ef741d-1920.jpg"],
+ desc:"Five hundred years of Ming and Qing emperors behind vermilion walls — 9,000 rooms, one throne, and the geometry of celestial power.",
+ long:"The Forbidden City held 24 emperors across five centuries. Walk the central axis from Meridian Gate to Shenwu, climb Coal Hill for the golden roof sea, and lose yourself in the workshop courtyards.",
+ season:"Oct – Nov",highlight:"Hall of Supreme Harmony",unesco:"1987"},
+{id:"greatwall",cat:"heritage",name:"The Great Wall",cn:"万里长城",region:"Jinshanling",
+ img:"assets/img/the-mutianyu-section-of-the-great-wall-of-china-643d43-1920.jpg",
+ gallery:["assets/img/the-mutianyu-section-of-the-great-wall-of-china-643d43-1920.jpg","assets/img/the-great-wall-of-china-at-jinshanling-edit-23b843-1920.jpg","assets/img/67054-the-great-wall-mutianyu-eff587-1920.jpg","assets/img/great-wall-at-simatai-overlooking-gorge-fb7922-1920.jpg"],
+ desc:"The Jinshanling stretch, wild and misty, climbs ridgelines for 10 km. Hike the watchtowers where the wall still crumbles into the valley.",
+ long:"The Wall runs 21,000 km across north China. Jinshanling's wild eastern section keeps its crumbled watchtowers; Mutianyu offers the famous snaking curve; Badaling is the restored imperial staircase.",
+ season:"Apr – Jun · Sep – Nov",highlight:"Sunset from an east watchtower",unesco:"1987"},
+{id:"xian",cat:"heritage",name:"Xi'an — Dynasty Capital",cn:"西安 · 城墙",region:"Shaanxi",
+ img:"assets/img/city-wall-of-xi-an-51550-xian-27959363326-324d2d-1920.jpg",
+ gallery:["assets/img/city-wall-of-xi-an-51550-xian-27959363326-324d2d-1920.jpg","assets/img/anding-gate-of-xi-an-city-wall-oct-2-2024-37e5cd-1920.jpg","assets/img/bell-tower-of-xi-an1-45abb5-1920.jpg"],
+ desc:"Cycle the 13 km Ming wall that encircles China's oldest imperial capital, then step into the Muslim Quarter for noodles and lanterns.",
+ long:"Xi'an was the capital of seven dynasties. Cycle the complete Ming wall at dusk, hear the bell tower at 10 pm, and eat biangbiang noodles in the Muslim Quarter's night market.",
+ season:"Sep – Nov",highlight:"Bell Tower at night"},
+{id:"terracotta",cat:"heritage",name:"Terracotta Army",cn:"秦始皇兵马俑",region:"Lintong",
+ img:"assets/img/51714-terracota-army-888dc2-1920.jpg",
+ gallery:["assets/img/51714-terracota-army-888dc2-1920.jpg","assets/img/qin-bronze-chariot-two-a0b102-1920.jpg","assets/img/qin-shihuang-terracotta-sitting-figure-474718865-3f25ec-1920.jpg"],
+ desc:"Eight thousand soldiers, each with a different face, buried to guard China's first emperor. Pit 1 still opens like a frozen parade.",
+ long:"The terracotta army guards Qin Shi Huang's tomb with 8,000 unique soldiers, chariots and bronze birds. Pit 1's overview hall is the classic; the kneeling archers in Pit 2 are the quiet highlight.",
+ season:"Mar – May",highlight:"Pit 1 overview",unesco:"1987"},
+{id:"templeheaven",cat:"heritage",name:"Temple of Heaven",cn:"天坛",region:"Beijing",
+ img:"assets/img/temple-of-heaven-20160323-01-5f1020-1920.jpg",
+ gallery:["assets/img/temple-of-heaven-20160323-01-5f1020-1920.jpg","assets/img/temple-of-heaven-hall-of-prayer-for-good-harvest-89bc5e-1920.jpg","assets/img/temple-of-heaven-imperial-vault-of-heaven-02-f93692-1920.jpg","assets/img/temple-of-heaven-54391778383-f8fd49-1920.jpg"],
+ desc:"Where emperors prayed for harvests, the Hall of Prayer for Good Harvests rises in three tiers of blue glazed tile — the symbol of Beijing.",
+ long:"The Temple of Heaven is where emperors fasted for harvests. Stand under the Hall of Prayer's 60 m dome, walk theEcho Wall's acoustic marble, and watch morning tai chi in the cypress groves.",
+ season:"Apr – May",highlight:"Marble sound hall",unesco:"1998"},
+{id:"pingyao",cat:"heritage",name:"Pingyao Ancient City",cn:"平遥古城",region:"Shanxi",
+ img:"assets/img/pingyao-shilou-2013-08-25-07-01-33-1fd85f-1920.jpg",
+ gallery:["assets/img/pingyao-shilou-2013-08-25-07-01-33-1fd85f-1920.jpg","assets/img/pingyao-lei-l-tai-jiuju-2013-08-25-12-43-11-953bbb-1920.jpg","assets/img/pingyao-04-89faa3-1920.jpg"],
+ desc:"A fully intact Ming-Qing city inside its walls — merchant houses, the first Chinese bank and lantern-lit streets at dusk.",
+ long:"Pingyao is China's best-preserved Ming-Qing city. Climb the Shi Lou tower at dusk, visit Rishengchang — the first Chinese bank — and sleep in a courtyard inn inside the old walls.",
+ season:"Apr – Oct",highlight:"City wall at sunset",unesco:"1997"},
+{id:"lijiang",cat:"heritage",name:"Lijiang Old Town",cn:"丽江古城",region:"Yunnan",
+ img:"assets/img/black-dragon-5496141333-12a1d6-1920.jpg",
+ gallery:["assets/img/black-dragon-5496141333-12a1d6-1920.jpg","assets/img/1-lijiang-old-town-2012a-e2491d-1920.jpg","assets/img/old-town-of-lijiang-at-night-20260221-2-ecabbb-1920.jpg","assets/img/lijiang-roof-tops-c9545e-1920.jpg"],
+ desc:"Naxi waterways, jade bridges and snow-capped Dragon Mountain overhead — an ancient town where no cars are allowed.",
+ long:"Lijiang's Naxi town threads 300 bridges over snow-melt waterways. Watch the night lanterns on Silver Inuo Road, climb Lion Hill for the roof sea, and day-trip to Jade Dragon Snow Mountain.",
+ season:"Mar – Jun",highlight:"Black Dragon Pool reflection",unesco:"1996"},
+{id:"hongcun",cat:"heritage",name:"Hongcun — Painting Village",cn:"宏村",region:"Anhui",
+ img:"assets/img/yixian-hongcun-2016-09-09-17-27-03-ebdd77-1920.jpg",
+ gallery:["assets/img/yixian-hongcun-2016-09-09-17-27-03-ebdd77-1920.jpg","assets/img/yixian-hongcun-2016-09-10-08-22-47-f429e5-1920.jpg","assets/img/yixian-hongcun-2016-09-09-18-21-34-a6566f-1920.jpg"],
+ desc:"A 900-year-old village laid out like a painting, its moon pond mirroring white-walled Ming houses.",
+ long:"Hongcun's 900-year-old layout reads like a scroll painting — the Moon Pond mirrors white-walled Ming houses, and the water system still works. Stay in a converted courtyard inn for the morning mist.",
+ season:"Nov – Dec",highlight:"South Moon Pond",unesco:"2000"},
+{id:"suzhou",cat:"heritage",name:"Suzhou Gardens",cn:"拙政园",region:"Jiangsu",
+ img:"assets/img/2024-11-1-ada81c-1920.jpg",
+ gallery:["assets/img/2024-11-1-ada81c-1920.jpg","assets/img/lion-grove-garden-suzhou-november-2017-009-e1a9d4-1920.jpg","assets/img/lingering-garden-20220904-465777-1920.jpg","assets/img/boat-in-a-river-of-pingjiang-road-6650479139-a96752-1920.jpg"],
+ desc:"The Humble Administrator's Garden: 23 hectares of ponds, pavilions and rockwork — a scholar's escape built inside a city that never stops.",
+ long:"Suzhou's classical gardens pack 23 hectares of ponds, rockwork and borrowed scenery into city walls. Enter the Humble Administrator's Garden early, then paddle the Pingjiang Road canals at dusk.",
+ season:"Sep – Nov",highlight:"Winter snow garden",unesco:"1997"},
+{id:"wuzhen",cat:"heritage",name:"Wuzhen Water Town",cn:"乌镇",region:"Zhejiang",
+ img:"assets/img/1-wuzhen-aerial-2023-3a5e0d-1920.jpg",
+ gallery:["assets/img/1-wuzhen-aerial-2023-3a5e0d-1920.jpg","assets/img/wuzhen-town-8-0e0847-1920.jpg","assets/img/wuzhen-by-night-4-c6bb4a-1920.jpg","assets/img/wuzhentown-f64b14-1920.jpg"],
+ desc:"Canal streets, stone bridges and wooden shutters in a town that has been settling the delta for 1,300 years.",
+ long:"Wuzhen's east gate stays open till midnight for lantern-lit canal walks; the west gate holds the old mills and silk workshops. Stay in a waterfront inn and take the boat through the reed marshes.",
+ season:"Apr – Oct",highlight:"East Gate night walk"},
+{id:"mogao",cat:"heritage",name:"Mogao Caves",cn:"敦煌莫高窟",region:"Dunhuang",
+ img:"assets/img/great-buddha-of-mogao-caves-17f383-1920.jpg",
+ gallery:["assets/img/great-buddha-of-mogao-caves-17f383-1920.jpg","assets/img/jiucenglou-of-mogao-caves-cc356d-1920.jpg","assets/img/reproduced-mural-of-220-cave-mogao-caves-dunhuan-6bae0e-1920.jpg","assets/img/mogao-caves-54376966232-a9e50b-1920.jpg"],
+ desc:"Nine hundred years of Buddhist murals and sculpture carved into a cliff at the edge of the Silk Road desert.",
+ long:"The Mogao caves hold 492 sites of murals and sculpture across 900 years of the Silk Road. See the Nine-Storey Building's Great Buddha at dusk, then ride camels across the nearby Mingsha dunes.",
+ season:"May – Oct",highlight:"Cave 96 Great Buddha",unesco:"1987"},
+{id:"kashgar",cat:"heritage",name:"Kashgar Old Town",cn:"喀什古城",region:"Xinjiang",
+ img:"assets/img/kashgar-old-city-crop-5c1fd4-1920.jpg",
+ gallery:["assets/img/kashgar-old-city-crop-5c1fd4-1920.jpg","assets/img/kashgar-old-town-23943884862-7236f1-1920.jpg","assets/img/kashgar-old-town-23684051679-13c7c8-1920.jpg"],
+ desc:"The Silk Road's western oasis — earthen labyrinth streets, apricot trees and the call to prayer over Id Kah Square.",
+ long:"Kashgar is the Silk Road's last oasis. Lose yourself in the old town's earthen lanes, watch the morning bazaar at Id Kah Square, and eat naan baked in the tandoor ovens.",
+ season:"Apr – Jun · Sep – Oct",highlight:"Old Town morning bazaar"},
+{id:"gulangyu",cat:"heritage",name:"Gulangyu — Piano Island",cn:"鼓浪屿",region:"Fujian",
+ img:"assets/img/gulangyu-at-dusk-119c3c-1920.jpg",
+ gallery:["assets/img/gulangyu-at-dusk-119c3c-1920.jpg","assets/img/pano-of-kulangsu-28490c-1920.jpg","assets/img/woman-crossing-a-bridge-on-gulangyu-island-xiame-525e1d-1920.jpg","assets/img/gulangyu-island-from-zhongshan-road-xiamen-b6d519-1920.jpg"],
+ desc:"A car-free island of colonial villas, piano museums and banyan shade, one ferry ride from Xiamen.",
+ long:"Gulangyu bans cars and keeps its colonial villas, organ museums and piano streets. Climb Sunlight Rock for the harbor view, and take the first ferry before the day-trip crowds arrive.",
+ season:"Mar – May · Oct – Dec",highlight:"Sunlight Rock harbor view"},
+{id:"fenghuang",cat:"heritage",name:"Fenghuang Ancient Town",cn:"凤凰古城",region:"Hunan",
+ img:"assets/img/fenghuang-county-hunan-china-21-december-2016b-afad00-1920.jpg",
+ gallery:["assets/img/fenghuang-county-hunan-china-21-december-2016b-afad00-1920.jpg","assets/img/1-fenghuang-ancient-town-hunan-china-2-47d350-1920.jpg","assets/img/1-fenghuang-2018-7d7a02-1920.jpg"],
+ desc:"Stilt houses over the Tuo River, Miao silverwork and night boats — the most photographed ancient town in western Hunan.",
+ long:"Fenghuang straddles the Tuo River with stilt houses and stone-flagged lanes. Ride the night boats past the bamboo groves, and climb the Nanhua Temple steps for the river bend at dawn.",
+ season:"Apr – Oct",highlight:"Tuo River night boats"},
+{id:"dali",cat:"heritage",name:"Dali — Lake &amp; Bai Villages",cn:"大理",region:"Yunnan",
+ img:"assets/img/tree-in-front-of-erhai-lake-04aa1b-1920.jpg",
+ gallery:["assets/img/tree-in-front-of-erhai-lake-04aa1b-1920.jpg","assets/img/1-dali-old-town-yunnan-2012b-4700ba-1920.jpg","assets/img/1-dali-old-town-yunnan-2012-ced350-1920.jpg","assets/img/04-1a5e4b-1920.jpg"],
+ desc:"Bai white-walled villages beneath Cangshan, beside the blue mirror of Erhai — China's slowest, most beautiful old town.",
+ long:"Dali pairs Bai villages with Erhai's blue mirror under Cangshan's peaks. Cycle the lake road, visit Xizhou's rice fields, and watch the cormorant fishermen at dawn.",
+ season:"Mar – Nov",highlight:"Erhai lake road cycle"}
+];
+
+/* ================= RENDER ================= */
+const catNames={nature:"Nature",tech:"Tech City",heritage:"Heritage"};
+const placeById=new Map(PLACES.map(p=>[p.id,p])); /* O(1) hash lookup */
+const VAR_W=[640,1280,1920];
+function variantUrl(u,w){return u.indexOf('-1920.jpg')>-1?u.replace('-1920.jpg','-'+w+'.jpg'):u;}
+function srcsetFor(u){return VAR_W.map(w=>variantUrl(u,w)+' '+w+'w').join(', ');}
+function pickVariant(u,cssW){
+  let need=cssW*Math.min(devicePixelRatio||1,2);
+  if(navigator.connection&&navigator.connection.saveData)need=Math.min(need,1280);
+  for(let i=0;i<VAR_W.length;i++){if(VAR_W[i]>=need)return variantUrl(u,VAR_W[i]);}
+  return variantUrl(u,1920);
+}
+/* Self-hosted responsive images: assets/img/<slug>-640/1280/1920.jpg (auto-detected per device). */
+function cardHTML(p,i){
+  const meta=`<div class="card-meta">
+    <span><b>Best season</b>${p.season||"—"}</span>
+    <span><b>Highlight</b>${p.highlight||"—"}</span>
+    ${p.unesco?`<span><b>UNESCO</b>${p.unesco}</span>`:""}
+  </div>`;
+  return `<article class="card reveal${p.feature?" feature":""}" data-id="${p.id}" tabindex="0" role="button" aria-label="Open ${p.name} gallery">
+    <div class="card-media"><img src="${p.img}" srcset="${srcsetFor(p.img)}" sizes="${p.feature?"(max-width:900px) 100vw, (max-width:1400px) 62vw, 920px":"(max-width:900px) 100vw, (max-width:1400px) 50vw, 480px"}" alt="${p.name}" loading="lazy" decoding="async" fetchpriority="${p.feature?"high":"low"}"></div>
+    <span class="card-gallery-pill"><span class="dot"></span>${p.gallery.length} photos · View</span>
+    <span class="card-link">→</span>
+    <div class="card-body">
+      <div class="card-kicker"><span class="chip">${p.region}</span><span class="chip">${catNames[p.cat]}</span></div>
+      <p class="card-cn">${p.cn}</p>
+      <h3 class="card-title">${p.name}</h3>
+      <p class="card-desc">${p.desc}</p>
+      ${meta}
+    </div>
+  </article>`;
+}
+function render(){
+  ["nature","tech","heritage"].forEach(cat=>{
+    const grid=document.getElementById("grid-"+cat);
+    if(!grid)return;
+    const items=PLACES.filter(p=>p.cat===cat);
+    grid.innerHTML=items.map(cardHTML).join("");
+  });
+}
+render();
+
+/* ================= REVEAL ================= */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
+  });
+},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* ================= LIGHTBOX : FULL-SCREEN, 8s AUTOPLAY, SWIPE ================= */
+const lb=document.getElementById("lightbox");
+const lbStage=document.getElementById("lbStage");
+const lbMedia=document.getElementById("lbMedia");
+const lbImgs=[document.getElementById("lbImgA"),document.getElementById("lbImgB")];
+const lbCount=document.getElementById("lbCount");
+const lbBrandName=document.getElementById("lbBrandName");
+const lbThumbs=document.getElementById("lbThumbs");
+const lbSegments=document.getElementById("lbSegments");
+const lbRegion=document.getElementById("lbRegion");
+const lbCategory=document.getElementById("lbCategory");
+const lbCn=document.getElementById("lbCn");
+const lbName=document.getElementById("lbName");
+const lbDesc=document.getElementById("lbDesc");
+const lbMeta=document.getElementById("lbMeta");
+const lbCaption=document.getElementById("lbCaption");
+const lbMore=document.getElementById("lbMore");
+const lbGhost=document.getElementById("lbGhost");
+const lbPlayPause=document.getElementById("lbPlayPause");
+const lbFsBtn=document.getElementById("lbFs");
+const DURATION=8000; /* autoplay every 8 seconds */
+const ICON_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+const ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .9 1 1.5 1.8 1L20 13.8c.8-.5.8-1.6 0-2.1L9.8 4.2C9 3.7 8 4.3 8 5.2z"/></svg>';
+const ICON_FS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const ICON_EXIT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=null,idx=0,activeImg=1,playing=!reducedMotion,interacting=false;
+let rafId=null,cycleStart=0,elapsed=0,idleTimer=null,hintTimer=null,wheelLock=0;
+let dragging=false,dragStartX=null,dragLastX=0,dragLastT=0,dragVel=0;
+let segEls=[],segFillEls=[],thumbEls=[],lastSegIdx=-1; /* cached DOM refs: O(1) per-frame work */
+
+function pad2(n){return String(n).padStart(2,"0");}
+function preload(src){const im=new Image();im.decoding="async";im.srcset=srcsetFor(src);im.sizes="100vw";im.src=pickVariant(src,innerWidth);}
+function updatePlayBtn(){
+  lbPlayPause.innerHTML=playing?ICON_PAUSE:ICON_PLAY;
+  lbPlayPause.setAttribute("aria-label",playing?"Pause slideshow":"Play slideshow");
+  lbPlayPause.title=playing?"Pause (Space)":"Play (Space)";
+}
+function updateFsBtn(){
+  const fs=!!document.fullscreenElement;
+  lbFsBtn.innerHTML=fs?ICON_EXIT:ICON_FS;
+  lbFsBtn.setAttribute("aria-label",fs?"Exit full screen":"Enter full screen");
+}
+function paintSegments(frac){
+  if(lastSegIdx!==idx){
+    segEls.forEach((el,k)=>{el.classList.toggle("done",k<idx);el.classList.toggle("current",k===idx);});
+    lastSegIdx=idx;
+  }
+  segFillEls.forEach((f,k)=>{f.style.transform=k<idx?"scaleX(1)":k===idx?"scaleX("+Math.min(1,Math.max(0,frac||0))+")":"scaleX(0)";});
+}
+function tick(now){
+  if(!cur||!playing||interacting||document.hidden)return;
+  const p=Math.min((now-cycleStart)/DURATION,1);
+  const fill=segFillEls[idx]; if(fill)fill.style.transform="scaleX("+p+")"; /* O(1): one cached node per frame */
+  if(p>=1){showImg(idx+1,1);return;}
+  rafId=requestAnimationFrame(tick);
+}
+function startTicker(){
+  cancelAnimationFrame(rafId);
+  if(!cur||!playing||interacting||document.hidden)return;
+  cycleStart=performance.now()-elapsed;
+  rafId=requestAnimationFrame(tick);
+}
+function stopTicker(save){
+  cancelAnimationFrame(rafId);rafId=null;
+  if(save&&cycleStart)elapsed=Math.min(DURATION,Math.max(0,performance.now()-cycleStart));
+}
+function resumeTicker(){if(playing&&!interacting&&cur)startTicker();}
+function pokeChrome(){
+  lb.classList.remove("chrome-hidden");
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>{if(lb.classList.contains("open")&&!dragging)lb.classList.add("chrome-hidden");},4000);
+}
+function hideSwipeHint(){lb.classList.add("swipe-hint-off");clearTimeout(hintTimer);}
+function showImg(i,dir){
+  if(!cur)return;
+  const prev=idx, len=cur.gallery.length;
+  idx=(i+len)%len;
+  if(dir===undefined)dir=idx>=prev?1:-1;
+  const incoming=lbImgs[1-activeImg],outgoing=lbImgs[activeImg];
+  incoming.dataset.full=cur.gallery[idx]; incoming.dataset.fb=""; incoming.dataset.slide=String(idx);
+  incoming.src=pickVariant(cur.gallery[idx],innerWidth); incoming.srcset=srcsetFor(cur.gallery[idx]); incoming.sizes="100vw";
+  incoming.alt=cur.name.replace(/&amp;/g,"&")+" — photo "+(idx+1)+" of "+len;
+  incoming.style.transform=""; incoming.style.opacity=""; incoming.style.transition="";
+  lbMedia.style.setProperty("--dir",dir<0?-1:1);
+  incoming.classList.remove("active"); void incoming.offsetWidth;
+  const activate=()=>{
+    if(incoming.dataset.slide!==String(idx))return;
+    /* Freeze outgoing at its CURRENT zoom, then fade ONLY opacity (no seam/jump). */
+    outgoing.style.transition="opacity 1.5s cubic-bezier(.22,.61,.21,1)";
+    outgoing.style.transform=getComputedStyle(outgoing).transform;
+    incoming.classList.add("active");
+    outgoing.classList.remove("active");
+    setTimeout(()=>{if(!outgoing.classList.contains("active")){outgoing.style.transform="";outgoing.style.transition="";}},1600);
+  };
+  if(incoming.complete&&incoming.naturalWidth>0)activate();
+  else{incoming.addEventListener("load",activate,{once:true}); setTimeout(activate,2500);}
+  activeImg=1-activeImg;
+  lbCount.textContent=pad2(idx+1)+" / "+pad2(len)+" · Wander China";
+  lbGhost.textContent=pad2(idx+1);
+  lbGhost.classList.remove("pop"); void lbGhost.offsetWidth; lbGhost.classList.add("pop");
+  thumbEls.forEach((t,k)=>t.classList.toggle("active",k===idx));
+  const actThumb=thumbEls[idx];
+  if(actThumb){
+    const target=actThumb.offsetLeft-(lbThumbs.clientWidth-actThumb.clientWidth)/2;
+    lbThumbs.scrollTo({left:Math.max(0,target),behavior:"smooth"});
+  }
+  if(lbMedia.classList.contains("snapping")){lbMedia.style.transform=""; setTimeout(()=>lbMedia.classList.remove("snapping"),580);}else{lbMedia.style.transform="";}
+  elapsed=0; paintSegments(0);
+  preload(cur.gallery[(idx+1)%len]); /* preload-next only: O(1) images in flight */
+  if(playing&&!interacting)startTicker();
+}
+function step(d){if(cur){pokeChrome();showImg(idx+d,d);}}
+function openLB(p){
+  cur=p; idx=0; activeImg=1; elapsed=0; interacting=false; dragging=false; dragStartX=null;
+  playing=!reducedMotion;
+  lbRegion.textContent=p.region;
+  lbCategory.textContent=(catNames[p.cat]||"")+(p.unesco?" · UNESCO":"");
+  lbCn.textContent=p.cn;
+  lbName.innerHTML=p.name;
+  lbBrandName.innerHTML=p.name;
+  lbDesc.textContent=p.long||p.desc;
+  lbCaption.classList.remove("expanded");
+  lbMore.style.display=p.long?"":"none";
+  lbMore.textContent="Read more ↓"; lbMore.setAttribute("aria-expanded","false");
+  lbMeta.innerHTML=`<span><b>Best season</b>${p.season||"—"}</span><span><b>Highlight</b>${p.highlight||"—"}</span>${p.unesco?`<span><b>UNESCO</b>${p.unesco}</span>`:""}`;
+  lbThumbs.innerHTML=p.gallery.map((u,i)=>`<button class="lb-thumb" type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${variantUrl(u,640)}" alt="" loading="${i<2?"eager":"lazy"}" decoding="async"></button>`).join("");
+  lbSegments.innerHTML=p.gallery.map((u,i)=>`<button class="seg" type="button" data-i="${i}" aria-label="Go to photo ${i+1}"><span class="seg-track"><span class="seg-fill"></span></span></button>`).join("");
+  segEls=Array.from(lbSegments.children);
+  segFillEls=segEls.map(el=>el.querySelector(".seg-fill"));
+  thumbEls=Array.from(lbThumbs.children);
+  lastSegIdx=-1;
+  lbImgs.forEach(im=>{im.classList.remove("active");im.dataset.fb="";});
+  lbMedia.style.transform=""; lbMedia.classList.remove("snapping");
+  updatePlayBtn(); updateFsBtn();
+  lbStage.scrollLeft=0; lbThumbs.scrollLeft=0;
+  lb.classList.add("open"); lb.classList.remove("chrome-hidden","swipe-hint-off");
+  lb.setAttribute("aria-hidden","false");
+  document.body.classList.add("lb-open");
+  clearTimeout(hintTimer); hintTimer=setTimeout(hideSwipeHint,6000);
+  pokeChrome();
+  showImg(0,1);
+  try{lbStage.focus({preventScroll:true});}catch(_){}
+}
+function closeLB(){
+  stopTicker(false);
+  lb.classList.remove("open","chrome-hidden");
+  lb.setAttribute("aria-hidden","true");
+  document.body.classList.remove("lb-open");
+  clearTimeout(idleTimer); clearTimeout(hintTimer);
+  if(document.fullscreenElement&&document.fullscreenElement===lb)document.exitFullscreen().catch(()=>{});
+  cur=null; interacting=false; dragging=false; dragStartX=null; elapsed=0;
+  lbMedia.style.transform=""; segEls=[]; segFillEls=[]; thumbEls=[]; lastSegIdx=-1;
+  if(typeof startWater==="function")startWater();
+}
+function togglePlay(){
+  const ae=document.activeElement;
+  if(ae&&lb.contains(ae)&&ae!==lbStage&&ae.blur)ae.blur(); /* Space must not re-trigger the focused button */
+  playing=!playing; updatePlayBtn(); pokeChrome();
+  if(playing)startTicker();
+  else{stopTicker(true); paintSegments(elapsed/DURATION);}
+}
+function toggleFullscreen(){
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  else if(lb.requestFullscreen)lb.requestFullscreen().catch(()=>{});
+  pokeChrome();
+}
+function openById(id){const p=placeById.get(id); if(p)openLB(p);} /* O(1) */
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest(".card[data-id],[data-open]");
+  if(t)openById(t.dataset.id||t.dataset.open);
+});
+const heroBtn=document.getElementById("heroGalleryBtn");
+if(heroBtn)heroBtn.addEventListener("click",()=>openById("zhangjiajie"));
+document.addEventListener("keydown",e=>{
+  const card=e.target.closest&&e.target.closest(".card[data-id],[data-open]");
+  if(card&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); openById(card.dataset.id||card.dataset.open); return;}
+  if(!lb.classList.contains("open"))return;
+  if(e.key==="Escape")closeLB();
+  else if(e.key==="ArrowRight"){e.preventDefault(); step(1);}
+  else if(e.key==="ArrowLeft"){e.preventDefault(); step(-1);}
+  else if(e.key===" "){e.preventDefault(); togglePlay();}
+  else if(e.key==="f"||e.key==="F")toggleFullscreen();
+});
+document.addEventListener("keyup",e=>{ /* stop Space keyup activating a focused lightbox button */
+  if(e.key===" "&&lb.classList.contains("open"))e.preventDefault();
+},true);
+document.getElementById("lbClose").addEventListener("click",closeLB);
+document.getElementById("lbPrev").addEventListener("click",()=>step(-1));
+document.getElementById("lbNext").addEventListener("click",()=>step(1));
+lbPlayPause.addEventListener("click",togglePlay);
+lbFsBtn.addEventListener("click",toggleFullscreen);
+document.addEventListener("fullscreenchange",updateFsBtn);
+lbThumbs.addEventListener("click",e=>{
+  const t=e.target.closest(".lb-thumb[data-i]");
+  if(t){const ti=+t.dataset.i; pokeChrome(); showImg(ti,ti>=idx?1:-1);}
+});
+lbSegments.addEventListener("click",e=>{
+  const t=e.target.closest(".seg[data-i]");
+  if(t){const ti=+t.dataset.i; pokeChrome(); showImg(ti,ti>=idx?1:-1);}
+});
+lbMore.addEventListener("click",()=>{
+  const open=lbCaption.classList.toggle("expanded");
+  lbMore.textContent=open?"Read less ↑":"Read more ↓";
+  lbMore.setAttribute("aria-expanded",open); pokeChrome();
+});
+/* pause while choosing a thumbnail, resume after */
+lbThumbs.addEventListener("pointerenter",()=>{interacting=true; stopTicker(true);});
+lbThumbs.addEventListener("pointerleave",()=>{interacting=false; if(!dragging)resumeTicker();});
+lbStage.addEventListener("pointermove",()=>{if(!dragging)pokeChrome();});
+lbStage.addEventListener("touchstart",pokeChrome,{passive:true});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)stopTicker(true);
+  else if(lb.classList.contains("open"))resumeTicker();
+});
+/* mouse / touch swipe-drag : photo follows your pointer, release to snap */
+lbStage.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button,a,.lb-thumbs,.lb-caption"))return;
+  if(e.button!==undefined&&e.button>0)return;
+  dragging=true; interacting=true; dragStartX=e.clientX; dragLastX=e.clientX; dragLastT=performance.now(); dragVel=0;
+  stopTicker(true);
+  lbMedia.classList.remove("snapping");
+  try{lbStage.setPointerCapture(e.pointerId);}catch(_){}
+  pokeChrome(); hideSwipeHint();
+});
+lbStage.addEventListener("pointermove",e=>{
+  if(!dragging||dragStartX===null)return;
+  const now=performance.now(),dx=e.clientX-dragStartX;
+  if(now>dragLastT){dragVel=(e.clientX-dragLastX)/(now-dragLastT); dragLastX=e.clientX; dragLastT=now;}
+  const cap=lbStage.clientWidth*0.035;
+  const follow=Math.max(-cap,Math.min(cap,dx*0.4));
+  const scale=1.11-Math.min(Math.abs(dx)/6000,.03);
+  lbMedia.style.transform="translate3d("+follow+"px,0,0) scale("+scale+")";
+});
+function endDrag(e){
+  if(!dragging||dragStartX===null)return;
+  const dx=e.clientX-dragStartX;
+  const vel=(performance.now()-dragLastT>80)?0:dragVel; /* a held-still finger is not a flick */
+  dragging=false; dragStartX=null; interacting=false;
+  lbMedia.classList.add("snapping"); lbMedia.style.transform="";
+  setTimeout(()=>lbMedia.classList.remove("snapping"),560);
+  pokeChrome();
+  if(Math.abs(dx)>70||(Math.abs(vel)>0.45&&Math.abs(dx)>24))showImg(idx+(dx<0?1:-1),dx<0?1:-1);
+  else resumeTicker();
+}
+lbStage.addEventListener("pointerup",endDrag);
+lbStage.addEventListener("pointercancel",endDrag);
+/* trackpad / mouse-wheel flick through photos */
+lbStage.addEventListener("wheel",e=>{
+  if(!cur||e.target.closest(".lb-thumbs,.lb-top,.lb-caption"))return;
+  const now=Date.now(); if(now-wheelLock<450)return;
+  const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  if(Math.abs(d)<24)return;
+  wheelLock=now; step(d>0?1:-1); hideSwipeHint();
+},{passive:true});
+lbStage.addEventListener("dblclick",e=>{
+  if(e.target.closest("button,a,.lb-thumbs,.lb-caption"))return;
+  toggleFullscreen();
+});
+lbFsBtn.innerHTML=ICON_FS;
+updatePlayBtn();
+lbImgs.forEach(im=>im.addEventListener("error",()=>{
+  if(!im.dataset.fb&&im.dataset.full){im.dataset.fb="1"; im.src=im.dataset.full;}
+}));
+
+/* ================= MENU ================= */
+const nav=document.getElementById("nav");
+const menuBtn=document.getElementById("menuBtn");
+menuBtn.addEventListener("click",()=>{
+  const open=nav.classList.toggle("menu-open");
+  menuBtn.setAttribute("aria-expanded",open);
+});
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>{
+  nav.classList.remove("menu-open");
+  menuBtn.setAttribute("aria-expanded","false");
+}));
+
+/* ================= NAV SCROLL / PROGRESS / PARALLAX / TO-TOP ================= */
+const progress=document.getElementById("progress");
+const heroMedia=document.getElementById("heroMedia");
+const toTop=document.getElementById("toTop");
+let scrollTicking=false;
+function onScroll(){
+  if(scrollTicking)return; /* coalesce bursts of scroll events: O(1) work per frame */
+  scrollTicking=true;
+  requestAnimationFrame(()=>{
+    scrollTicking=false;
+    const y=scrollY;
+    nav.classList.toggle("scrolled",y>60);
+    const h=document.documentElement.scrollHeight-innerHeight;
+    progress.style.transform="scaleX("+(h>0?y/h:0)+")";
+    if(y<innerHeight)heroMedia.style.transform="translate3d(0,"+(y*0.28)+"px,0)";
+    toTop.classList.toggle("show",y>innerHeight);
+  });
+}
+addEventListener("scroll",onScroll,{passive:true});
+onScroll();
+toTop.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+
+/* ================= CURSOR GLOW ================= */
+const glow=document.querySelector(".cursor-glow");
+let glowX=innerWidth/2,glowY=innerHeight/2,glowRAF=null;
+function moveGlow(){
+  glow.style.transform="translate3d("+glowX+"px,"+glowY+"px,0) translate(-50%,-50%)";
+  glowRAF=null;
+}
+addEventListener("pointermove",e=>{
+  if(e.pointerType&&e.pointerType!=="mouse")return;
+  glowX=e.clientX; glowY=e.clientY;
+  if(!glowRAF)glowRAF=requestAnimationFrame(moveGlow);
+},{passive:true});
+moveGlow();
+
+/* ================= CARD INTENT PRELOAD + TILT ================= */
+const finePointer=matchMedia("(hover:hover) and (pointer:fine)").matches;
+function warmPlace(id){
+  const p=placeById.get(id); if(!p)return;
+  preload(p.gallery[0]);
+  setTimeout(()=>preload(p.gallery[1]||p.gallery[0]),400);
+}
+document.querySelectorAll(".card[data-id],[data-open]").forEach(card=>{
+  const warm=()=>{
+    if(card.dataset.warmed)return; card.dataset.warmed="1";
+    warmPlace(card.dataset.id||card.dataset.open);
+  };
+  card.addEventListener("pointerenter",warm,{passive:true});
+  card.addEventListener("focus",warm);
+});
+if(heroBtn)heroBtn.addEventListener("pointerenter",()=>warmPlace("zhangjiajie"),{passive:true});
+
+if(finePointer&&!reducedMotion){
+  let tiltEpoch=0;
+  addEventListener("scroll",()=>{tiltEpoch++;},{passive:true});
+  addEventListener("resize",()=>{tiltEpoch++;},{passive:true});
+  document.querySelectorAll(".card").forEach(card=>{
+    let rect=null,rectEpoch=-1,raf=null,lx=0,ly=0;
+    function apply(){
+      raf=null;
+      if(!rect||rectEpoch!==tiltEpoch){rect=card.getBoundingClientRect(); rectEpoch=tiltEpoch;}
+      const px=(lx-rect.left)/rect.width-0.5, py=(ly-rect.top)/rect.height-0.5;
+      card.style.transform="perspective(900px) rotateY("+(px*7)+"deg) rotateX("+(-py*7)+"deg) translateY(-10px)";
+    }
+    card.addEventListener("pointerenter",e=>{
+      rect=card.getBoundingClientRect(); rectEpoch=tiltEpoch; /* cached once per hover: O(1) per move */
+      card.classList.add("tilting"); lx=e.clientX; ly=e.clientY;
+    },{passive:true});
+    card.addEventListener("pointermove",e=>{
+      lx=e.clientX; ly=e.clientY;
+      if(!raf)raf=requestAnimationFrame(apply);
+    },{passive:true});
+    card.addEventListener("pointerleave",()=>{
+      if(raf)cancelAnimationFrame(raf); raf=null; rect=null;
+      card.classList.remove("tilting"); card.style.transform="";
+    },{passive:true});
+  });
+}
+
+/* ================= WATER BACKGROUND (WebGL caustics + ripples) ================= */
+const waterCanvas=document.getElementById("waterBg");
+const RIPPLE_N=12;
+let waterGL=null,waterProg=null,waterLoc={},waterRunning=false,waterRAF=0,waterStart=0;
+const waterRipples=new Float32Array(RIPPLE_N*4); /* ring buffer: O(1) insert */
+let waterHead=0;
+for(let i=0;i<RIPPLE_N;i++)waterRipples[i*4+2]=-100;
+function waterSplash(x,y,strength){
+  if(reducedMotion||!waterGL)return;
+  const i=waterHead*4;
+  waterRipples[i]=x/Math.max(1,innerWidth);
+  waterRipples[i+1]=1-y/Math.max(1,innerHeight);
+  waterRipples[i+2]=performance.now()/1000;
+  waterRipples[i+3]=strength;
+  waterHead=(waterHead+1)%RIPPLE_N;
+  startWater();
+}
+function startWater(){
+  if(!waterGL||reducedMotion||waterRunning)return;
+  if(lb.classList.contains("open"))return;
+  waterRunning=true;
+  if(!waterStart)waterStart=performance.now()/1000;
+  waterRAF=requestAnimationFrame(drawWater);
+}
+function drawWater(nowMs){
+  if(!waterRunning)return;
+  if(lb.classList.contains("open")||document.hidden){waterRunning=false; return;}
+  const gl=waterGL, now=nowMs/1000;
+  gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
+  gl.uniform2f(waterLoc.uRes,gl.drawingBufferWidth,gl.drawingBufferHeight);
+  gl.uniform1f(waterLoc.uTime,now-waterStart);
+  gl.uniform4fv(waterLoc.uRip,waterRipples);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  waterRAF=requestAnimationFrame(drawWater);
+}
+function sizeWater(){
+  if(!waterGL)return;
+  const sc=Math.min(devicePixelRatio||1,1.5)*0.5; /* half-res: water is soft by nature, GPU cost /4 */
+  waterCanvas.width=Math.max(2,Math.round(innerWidth*sc));
+  waterCanvas.height=Math.max(2,Math.round(innerHeight*sc));
+}
+(function initWater(){
+  if(reducedMotion){waterCanvas.style.display="none"; return;}
+  let gl=null;
+  try{gl=waterCanvas.getContext("webgl",{alpha:false,antialias:false,powerPreference:"low-power"})||waterCanvas.getContext("experimental-webgl");}catch(_){}
+  if(!gl){waterCanvas.style.display="none"; return;}
+  const VS="attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}";
+  const FS=[
+  "precision highp float;",
+  "uniform vec2 uRes;uniform float uTime;uniform vec4 uRip["+RIPPLE_N+"];" ,
+  "float caustic(vec2 uv,float t){vec2 p=mod(uv*6.28318530718,6.28318530718)-250.0;vec2 i=vec2(p);float c=1.0;float inten=0.005;",
+  "for(int n=0;n<4;n++){float tt=t*(1.0-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1.0/length(vec2(p.x/(sin(i.x+tt)/inten),p.y/(cos(i.y+tt)/inten)));}",
+  "c/=4.0;c=1.17-pow(c,1.4);return pow(abs(c),8.0);}",
+  "void main(){",
+  "vec2 uv=gl_FragCoord.xy/uRes;float asp=uRes.x/uRes.y;",
+  "vec2 p=vec2(uv.x*asp,uv.y);",
+  "float rip=0.0;float ring=0.0;",
+  "for(int i=0;i<"+RIPPLE_N+";i++){vec4 r=uRip[i];float age=uTime-r.z;",
+  "if(age>0.0&&age<3.0){vec2 dv=vec2(p.x-r.x*asp,p.y-r.y);float dist=length(dv);",
+  "rip+=sin(dist*44.0-age*9.0)*exp(-age*1.5)*exp(-dist*3.0)*r.w;",
+  "float gd=(dist-age*0.30)*22.0;ring+=exp(-gd*gd)*exp(-age*1.7)*r.w;}}",
+  "vec2 cuv=uv+vec2(rip*0.012,rip*0.008);",
+  "float ca1=caustic(cuv*0.9+vec2(uTime*0.004,uTime*0.003),uTime*0.20);",
+  "float ca2=caustic(cuv*2.3-vec2(uTime*0.007,uTime*0.004),uTime*0.30);",
+  "float iri=0.5+0.5*sin(uTime*0.045+uv.x*2.1+uv.y*1.4);",
+  "vec3 deep=vec3(0.36,0.58,0.73);vec3 jade=vec3(0.52,0.76,0.87);",
+  "vec3 col=mix(deep,jade,uv.y*0.65+0.15*uv.x);",
+  "float moon=pow(max(0.0,1.0-length((uv-vec2(0.84,0.10))*vec2(asp,1.0))),2.4);",
+  "col+=vec3(0.90,0.97,1.0)*moon*0.16+vec3(0.85,0.68,0.38)*moon*0.05;",
+  "vec3 causticCol=mix(vec3(0.62,0.84,1.0),vec3(0.55,0.94,0.90),iri);",
+  "col+=ca1*causticCol*0.17;",
+  "col+=ca2*vec3(0.75,0.90,1.0)*0.13;",
+  "float sparkle=smoothstep(0.72,1.0,ca2)*0.14;",
+  "col+=sparkle*vec3(0.75,0.85,1.0);",
+  "col+=max(rip,0.0)*vec3(0.75,0.92,1.0)*0.4;",
+  "col+=ring*vec3(0.95,1.0,1.0)*0.38;",
+  "float sand=1.0-smoothstep(0.0,0.30,uv.y);",
+  "col+=vec3(0.48,0.38,0.20)*sand*0.32;",
+  "float rockN=caustic(cuv*0.5+vec2(3.7,1.3),uTime*0.07);",
+  "float rock=smoothstep(0.55,0.9,rockN)*(1.0-sand);",
+  "col*=1.0-rock*0.16;",
+  "float vig=1.0-0.12*pow(length(uv-vec2(0.5,0.45)),1.5);",
+  "gl_FragColor=vec4(col*vig,1.0);}"
+  ].join("\n");
+  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null;}
+  const vs=sh(gl.VERTEX_SHADER,VS), fs=sh(gl.FRAGMENT_SHADER,FS);
+  if(!vs||!fs){waterCanvas.style.display="none"; return;}
+  const pr=gl.createProgram(); gl.attachShader(pr,vs); gl.attachShader(pr,fs); gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){waterCanvas.style.display="none"; return;}
+  gl.useProgram(pr);
+  const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  waterGL=gl; waterProg=pr;
+  waterLoc={uRes:gl.getUniformLocation(pr,"uRes"),uTime:gl.getUniformLocation(pr,"uTime"),uRip:gl.getUniformLocation(pr,"uRip")};
+  sizeWater();
+  addEventListener("resize",()=>{sizeWater();},{passive:true});
+  startWater();
+})();
+
+/* ================= CLICK RIPPLES (pooled DOM rings, O(1) reuse) ================= */
+const rippleLayer=document.getElementById("rippleLayer");
+const ripplePool=[];
+const RIPPLE_POOL_MAX=28;
+function spawnRipple(x,y){
+  if(reducedMotion||!rippleLayer)return;
+  let el=ripplePool.pop();
+  if(!el){
+    if(rippleLayer.childElementCount>=RIPPLE_POOL_MAX)return;
+    el=document.createElement("span"); el.className="ripple-ring";
+  }
+  el.style.left=x+"px"; el.style.top=y+"px";
+  el.style.animation="none"; void el.offsetWidth; el.style.animation="";
+  rippleLayer.appendChild(el);
+  setTimeout(()=>{el.remove(); if(ripplePool.length<RIPPLE_POOL_MAX)ripplePool.push(el);},980);
+}
+let lastWaterMove={x:-999,y:-999,t:0};
+addEventListener("pointermove",e=>{
+  const now=performance.now();
+  const dx=e.clientX-lastWaterMove.x, dy=e.clientY-lastWaterMove.y;
+  if(now-lastWaterMove.t>75&&(dx*dx+dy*dy)>900){ /* ~30px travelled: amortised ripple drops */
+    lastWaterMove={x:e.clientX,y:e.clientY,t:now};
+    waterSplash(e.clientX,e.clientY,0.55);
+  }
+},{passive:true});
+addEventListener("pointerdown",e=>{
+  spawnRipple(e.clientX,e.clientY);
+  waterSplash(e.clientX,e.clientY,1.6);
+},{passive:true});
+
+/* ================= COUNTERS ================= */
+const counterIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    counterIO.unobserve(e.target);
+    const target=+e.target.dataset.count;
+    const suffix=e.target.dataset.suffix||"";
+    const dur=1600,t0=performance.now();
+    function tick(t){
+      const p=Math.min((t-t0)/dur,1);
+      const val=Math.round(target*(1-Math.pow(1-p,3)));
+      e.target.textContent=val.toLocaleString()+suffix;
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+},{threshold:.4});
+document.querySelectorAll("[data-count]").forEach(el=>counterIO.observe(el));
+
+/* ================= IMAGE FALLBACK ================= */
+document.querySelectorAll(".card-media img, .hero-media img").forEach(img=>{
+  img.addEventListener("error",()=>{
+    if(img.dataset.full&&!img.dataset.fb){img.dataset.fb="1"; img.src=img.dataset.full; return;}
+    img.parentElement.style.background="linear-gradient(135deg,#2d435f,#24384f 60%),radial-gradient(circle at 30% 20%,rgba(216,178,106,.3),transparent 60%)";
+    img.style.display="none";
+  });
+});
+
+</script>
+</body>
+</html>
